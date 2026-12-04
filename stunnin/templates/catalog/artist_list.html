@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Artists{% endblock %}
+{% block content %}
+<h1 class="page-title">Artists</h1>
+{% if artists %}<ul class="grid-artists">{% for artist in artists %}{% include "components/artist_card.html" %}{% endfor %}</ul>
+{% else %}<p class="empty">No artists yet. <a href="{% url 'join' %}">Be the first to join.</a></p>{% endif %}
+{% endblock %}

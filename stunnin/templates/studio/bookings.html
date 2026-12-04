@@ -1,0 +1,7 @@
+{% extends "studio/_layout.html" %}
+{% block title %}Bookings{% endblock %}
+{% block studio %}
+<h1 class="page-title">Bookings</h1>
+{% if bookings %}<ul class="manage-list">{% for b in bookings %}{% include "studio/partials/booking_row.html" %}{% endfor %}</ul>
+{% else %}<p class="empty">No booking requests yet. Share your artist page: the Book this artist button is on it.</p>{% endif %}
+{% endblock %}

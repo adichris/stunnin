@@ -1,0 +1,13 @@
+<div id="pay-status" aria-live="polite"
+  {% if polling %}hx-get="{% url 'payments:pending_check' payment.reference %}?n={{ n|default:0 }}" hx-trigger="every 5s" hx-target="this" hx-select="#pay-status" hx-swap="outerHTML"{% endif %}>
+  {% if payment.status == "failed" or payment.status == "abandoned" %}
+    <p class="msg msg--error">The payment didn't go through. Nothing was charged. <a href="{{ back }}">Try again</a></p>
+  {% elif timed_out %}
+    <p class="msg msg--warn">We haven't had approval yet. If you approved it, you'll get an SMS when it lands. If not, <a href="{{ back }}">start again</a>.</p>
+    <p><a class="btn btn--ghost" href="{% url 'payments:pending' payment.reference %}">Check again</a></p>
+  {% elif polling %}
+    <p class="waiting"><span class="spinner" aria-hidden="true"></span> Checking every few seconds...</p>
+  {% else %}
+    <p><a class="btn btn--ghost" href="{% url 'payments:pending' payment.reference %}">Check again</a></p>
+  {% endif %}
+</div>

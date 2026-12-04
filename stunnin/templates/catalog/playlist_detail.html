@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}{{ playlist.title }}{% endblock %}
+{% block meta %}<meta property="og:title" content="{{ playlist.title }} on Stunnin">{% if playlist.cover_image %}<meta property="og:image" content="{{ SITE_URL }}{{ playlist.cover_image.url }}">{% endif %}{% endblock %}
+{% block content %}
+<div data-queue>
+<section class="hero">
+  <div class="hero__art">{% img playlist.cover_url playlist.title 300 300 "cover" True True %}</div>
+  <div class="hero__text">
+    <p class="eyebrow">Playlist</p>
+    <h1 class="hero__title">{{ playlist.title }}</h1>
+    {% if playlist.description %}<p class="hero__desc">{{ playlist.description }}</p>{% endif %}
+    <p class="hero__meta"><strong>STEPs team</strong><span class="dot">{{ tracks|length }} song{{ tracks|length|pluralize }}</span></p>
+  </div>
+</section>
+{% if tracks %}
+<div class="action-bar">
+  <button type="button" class="play-fab" data-play-all aria-label="Play {{ playlist.title }}"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+  <button type="button" class="round-btn round-btn--ghost" data-play-shuffle aria-label="Shuffle play" title="Shuffle play"><svg aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+</div>
+{% endif %}
+<div class="track-table">
+  <div class="track-table__head" aria-hidden="true"><span>#</span><span>Title</span><span class="hide-sm">Plays</span><span><svg class="ic"><use href="#i-clock"/></svg></span></div>
+  <ol class="track-list">{% for track in tracks %}{% include "components/track_row.html" %}{% empty %}<li class="empty">This playlist is empty for now.</li>{% endfor %}</ol>
+</div>
+</div>
+{% endblock %}

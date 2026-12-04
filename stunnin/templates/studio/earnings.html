@@ -1,0 +1,46 @@
+{% extends "studio/_layout.html" %}{% load stunnin %}
+{% block title %}Earnings{% endblock %}
+{% block studio %}
+<h1 class="page-title">Earnings</h1>
+<div class="two-col">
+  <section class="panel panel--sun">
+    <h2>Balance</h2>
+    <p class="big num">{{ balance|ghs }}</p>
+    {% if artist.has_payout_details %}
+      <p class="small">Paid to {{ artist.get_payout_network_display }} {{ artist.payout_number_display }}{% if artist.is_minor %} (your guardian's wallet){% endif %}. <a href="{% url 'studio:payout_details' %}">Change</a></p>
+    {% else %}
+      <p><a class="btn btn--dark" href="{% url 'studio:payout_details' %}">Add Mobile Money details</a></p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Request payout</h2>
+    {% if open_payout %}
+      <p>Your payout of <strong class="num">{{ open_payout.amount_ghs|ghs }}</strong> is {{ open_payout.get_status_display|lower }}.</p>
+    {% elif balance < minimum %}
+      <p>You can request a payout once your balance reaches <span class="num">{{ minimum|ghs }}</span>.</p>
+    {% else %}
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "components/form_fields.html" %}
+      <p class="small">Minimum <span class="num">{{ minimum|ghs }}</span>. The team sends payouts every week.</p>
+      <button class="btn" type="submit">Request payout</button>
+    </form>
+    {% endif %}
+  </section>
+</div>
+<section class="panel">
+  <h2>Payouts</h2>
+  {% if payouts %}
+  <table class="table"><thead><tr><th>Requested</th><th>Amount</th><th>Status</th><th>Note</th></tr></thead><tbody>
+  {% for p in payouts %}<tr><td>{{ p.requested_at|date:"j M Y" }}</td><td class="num">{{ p.amount_ghs|ghs }}</td><td>{{ p.get_status_display }}</td><td class="small">{{ p.failure_reason }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p class="empty">No payouts yet.</p>{% endif %}
+</section>
+<section class="panel">
+  <h2>History</h2>
+  {% if ledger %}
+  <table class="table"><thead><tr><th>Date</th><th>What</th><th class="right">Amount</th></tr></thead><tbody>
+  {% for e in ledger %}<tr><td>{{ e.created_at|date:"j M Y" }}</td><td>{{ e.get_kind_display }}<br><span class="small muted">{{ e.description }}</span></td><td class="num right">{{ e.amount_ghs|ghs }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p class="empty">Nothing yet. Support and vote shares show up here.</p>{% endif %}
+</section>
+{% endblock %}

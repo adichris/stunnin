@@ -1,0 +1,8 @@
+{% load stunnin %}
+<li class="card card--artist">
+  <a href="{{ artist.get_absolute_url }}" class="card__link">
+    <span class="card__media">{% img artist.photo_thumb|default:artist.photo artist.stage_name 300 300 "round" %}</span>
+    <span class="card__title">{{ artist.stage_name }}{% if artist.is_verified %} <span class="verified" title="Verified by Stunnin">&#10003;</span>{% endif %}</span>
+    <span class="card__sub">Artist{% if artist.hometown %} · {{ artist.hometown }}{% endif %}</span>
+  </a>
+</li>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}{{ video.title }}{% endblock %}
+{% block meta %}
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="{{ video.title }}">
+{% if video.thumbnail %}<meta property="og:image" content="{{ SITE_URL }}{{ video.thumbnail.url }}">{% elif video.youtube_id %}<meta property="og:image" content="{{ video.thumbnail_url }}">{% endif %}
+{% endblock %}
+{% block content %}
+<section class="video-stage">
+  {% if video.source == "youtube" %}
+    <div class="yt" data-yt="{{ video.youtube_id }}">
+      <button type="button" class="yt__btn" aria-label="Play {{ video.title }} (loads YouTube)">
+        <img src="{{ video.thumbnail_url }}" alt="" width="1280" height="720" loading="lazy">
+        <span class="yt__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+      </button>
+    </div>
+  {% elif src %}
+    <video controls preload="none" playsinline {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %} width="1280" height="720">
+      <source src="{{ src }}" type="video/mp4">
+      Your browser can't play this video.
+    </video>
+  {% else %}
+    <p class="empty">This video is still being prepared.</p>
+  {% endif %}
+</section>
+<h1 class="page-title">{{ video.title }}</h1>
+<p class="muted">{{ video.get_kind_display }}{% if video.artist %}, <a href="{{ video.artist.get_absolute_url }}">{{ video.artist.stage_name }}</a>{% endif %}{% if video.event %}, <a href="{{ video.event.get_absolute_url }}">{{ video.event.title }}</a>{% endif %}</p>
+{% if video.description %}<div class="prose">{{ video.description|linebreaks }}</div>{% endif %}
+{% if more %}<section class="section"><h2>More videos</h2><ul class="shelf shelf--wide">{% for video in more %}{% include "components/video_card.html" %}{% endfor %}</ul></section>{% endif %}
+<p class="small"><a href="{% report_url 'video' video.pk %}">Report this video</a></p>
+{% endblock %}

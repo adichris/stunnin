@@ -1,0 +1,14 @@
+{% load stunnin %}
+<li class="event-card">
+  <a href="{{ event.get_absolute_url }}" class="event-card__link">
+    <span class="event-card__art">
+      {% img event.poster "" 400 500 "event-card__img" %}
+      <span class="event-card__date"><span class="event-card__day num">{{ event.starts_at|date:"j" }}</span><span>{{ event.starts_at|date:"M" }}</span></span>
+    </span>
+    <span class="event-card__text">
+      <span class="event-card__title">{{ event.title }}</span>
+      <span class="event-card__sub">{{ event.starts_at|date:"D j M · g:i A" }}</span>
+      <span class="event-card__sub">{{ event.venue_name }}, {{ event.city }}</span>
+    </span>
+  </a>
+</li>

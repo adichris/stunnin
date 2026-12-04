@@ -1,0 +1,8 @@
+{% load stunnin %}
+<li class="card card--video">
+  <a href="{{ video.get_absolute_url }}" class="card__link">
+    <span class="card__media card__media--wide">{% img video.thumbnail_url "" 480 270 "thumb" %}<span class="card__playbadge card__playbadge--static" aria-hidden="true"><svg><use href="#i-play"/></svg></span>{% if video.duration_seconds %}<span class="card__dur num">{{ video.duration_seconds|duration }}</span>{% endif %}</span>
+    <span class="card__title">{{ video.title }}</span>
+    <span class="card__sub">{{ video.get_kind_display }}{% if video.artist %} · {{ video.artist.stage_name }}{% endif %}</span>
+  </a>
+</li>

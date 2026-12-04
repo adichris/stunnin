@@ -1,0 +1,27 @@
+{% extends "studio/_layout.html" %}{% load stunnin %}
+{% block title %}Your videos{% endblock %}
+{% block studio %}
+<div class="section__head"><h1 class="page-title">Videos</h1><a class="btn" href="{% url 'studio:video_new' %}" hx-boost="false">Add a video</a></div>
+{% if videos %}
+<ul class="manage-list">
+  {% for v in videos %}
+  <li class="manage-row">
+    {% img v.thumbnail_url "" 96 54 "thumb" %}
+    <div class="manage-row__text">
+      <strong>{{ v.title }}</strong> {% status_chip v %}
+      <span class="small muted">{{ v.get_kind_display }}, {{ v.get_source_display }}</span>
+      {% if v.processing_status == "failed" %}<p class="error">{{ v.processing_error }}</p>{% endif %}
+      {% if v.status == "rejected" and v.review_note %}<p class="small"><strong>Team note:</strong> {{ v.review_note }}</p>{% endif %}
+    </div>
+    <div class="manage-row__actions">
+      <a class="btn btn--ghost btn--sm" href="{% url 'studio:video_edit' v.pk %}" hx-boost="false">Edit</a>
+      {% if v.status == "draft" or v.status == "rejected" %}
+        <form method="post" action="{% url 'studio:video_submit' v.pk %}" class="inline">{% csrf_token %}<button class="btn btn--sm">Submit for review</button></form>
+        <form method="post" action="{% url 'studio:video_delete' v.pk %}" class="inline" data-confirm="Delete this video? This can't be undone.">{% csrf_token %}<button class="btn btn--ghost btn--sm">Delete</button></form>
+      {% elif v.status == "pending" %}<button class="btn btn--sm" disabled>Submitted for review</button>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="empty">No videos yet. <a href="{% url 'studio:video_new' %}" hx-boost="false">Add a YouTube link or upload a clip.</a></p>{% endif %}
+{% endblock %}

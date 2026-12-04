@@ -1,0 +1,11 @@
+# /etc/systemd/system/stunnin-media.timer
+[Unit]
+Description=Run Stunnin media processing every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=1min
+Unit=stunnin-media.service
+
+[Install]
+WantedBy=timers.target

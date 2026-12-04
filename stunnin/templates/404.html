@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<section class="poster">
+  <div class="poster__text">
+    <h1 class="poster__title">This track skipped</h1>
+    <p>We couldn't find that page. It may have moved, or the link may be wrong.</p>
+    <p class="actions"><a class="btn btn--dark" href="{% url 'core:home' %}">Go home</a> <a class="btn btn--ghost" href="{% url 'core:search' %}">Search Stunnin</a></p>
+  </div>
+</section>
+{% endblock %}

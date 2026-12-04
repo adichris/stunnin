@@ -1,0 +1,10 @@
+{% load stunnin %}
+<li class="card" data-track="{{ track.pk }}">
+  <div class="card__media">
+    <a href="{{ track.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% img track.cover_url "" 300 300 "cover" %}</a>
+    <button type="button" class="card__playbadge" data-play="{% play_json track %}" data-track="{{ track.pk }}" aria-label="Play {{ track.title }} by {{ track.artist.stage_name }}"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    {% if track.is_exclusive %}<span class="card__flag">Exclusive</span>{% endif %}
+  </div>
+  <a class="card__title" href="{{ track.get_absolute_url }}">{{ track.title }}</a>
+  <a class="card__sub" href="{{ track.artist.get_absolute_url }}">{{ track.artist.stage_name }}</a>
+</li>

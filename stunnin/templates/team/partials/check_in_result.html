@@ -1,0 +1,10 @@
+<div id="checkin-result" class="checkin__result" aria-live="assertive">
+  {% if result.outcome == R.ADMITTED %}
+  <div class="result result--ok"><strong class="result__title">Admitted</strong><span>{{ result.ticket.order.buyer_name }}</span><span>{{ result.ticket.ticket_type.name }}</span><span class="num small">{{ result.ticket.code }}</span></div>
+  {% elif result.outcome == R.ALREADY %}
+  <div class="result result--warn"><strong class="result__title">Already checked in at {{ result.ticket.checked_in_at|time:"H:i" }}</strong><span>{{ result.ticket.order.buyer_name }}</span><span>{{ result.ticket.ticket_type.name }}</span><span class="num small">{{ result.ticket.code }}</span></div>
+  {% else %}
+  <div class="result result--error"><strong class="result__title">Not a ticket for this event</strong><span>Check the code, or send the guest to the box office.</span></div>
+  {% endif %}
+</div>
+<div id="checkin-counts" class="checkin__counts" hx-swap-oob="true"><span><strong class="num">{{ admitted }}</strong> admitted</span><span><strong class="num">{{ sold }}</strong> sold</span></div>

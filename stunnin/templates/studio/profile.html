@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Your profile{% endblock %}
+{% block content %}
+{% if artist.status == "approved" %}<div class="dash">{% include "studio/_subnav.html" %}{% endif %}
+<section class="panel">
+  <h1 class="page-title">Your profile</h1>
+  {% if artist.status == "rejected" and artist.review_note %}<p class="notice"><strong>The team asked for changes:</strong> {{ artist.review_note }}</p>{% endif %}
+  {% if artist.status == "approved" %}<p><a class="btn btn--ghost" href="{% url 'studio:payout_details' %}">Payout details</a> <a class="btn btn--ghost" href="{{ artist.get_absolute_url }}">View your public page</a></p>{% endif %}
+  {% include "studio/_artist_form.html" with submit_label="Save profile" %}
+</section>
+{% if artist.status == "approved" %}</div>{% endif %}
+{% endblock %}

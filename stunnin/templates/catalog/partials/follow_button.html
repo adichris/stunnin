@@ -1,0 +1,6 @@
+<form id="follow-{{ artist.pk }}" class="inline" method="post" action="{% url 'catalog:follow' artist.slug %}"
+      hx-post="{% url 'catalog:follow' artist.slug %}" hx-target="this" hx-select="#follow-{{ artist.pk }}" hx-swap="outerHTML">
+  {% csrf_token %}
+  <button type="submit" class="btn btn--outline{% if is_following %} is-on{% endif %}" aria-pressed="{{ is_following|yesno:'true,false' }}">{% if is_following %}Following{% else %}Follow{% endif %}</button>
+  <span class="sr">{{ follower_count }} follower{{ follower_count|pluralize }}</span>
+</form>

@@ -1,0 +1,8 @@
+{% extends "legal/_base.html" %}
+{% block legal %}
+<h2>You keep ownership</h2><p>You keep your masters and copyright. You give Stunnin a non-exclusive licence to stream, display and promote your work on the platform.</p>
+<h2>Your promise</h2><p>You own the recording or have written permission from everyone who does, including the beat, samples and featured artists.</p>
+<h2>Getting paid</h2><p>Support from fans: {{ site_config.tip_artist_share_percent|floatformat:0 }}% goes to you. Talent hunt votes: the share set for each hunt. You can request a payout to your Mobile Money wallet once your balance reaches GHS {{ site_config.payout_minimum_ghs }}.</p>
+<h2>Under 18</h2><p>A parent or guardian must agree to this agreement, and payouts go to their Mobile Money wallet.</p>
+<h2>Leaving</h2><p>You can remove your content and close your account at any time.</p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dash">
+  <nav class="subnav" aria-label="Team">
+    <a href="{% url 'team:review' %}"{% if request.path == "/team/" %} aria-current="page"{% endif %}>Review queue</a>
+    <a href="{% url 'team:reports' %}"{% if "/team/reports/" in request.path %} aria-current="page"{% endif %}>Reports</a>
+    <a href="{% url 'team:payouts' %}"{% if "/team/payouts/" in request.path %} aria-current="page"{% endif %}>Payouts</a>
+    <a href="{% url 'team:sales' %}"{% if "/team/sales/" in request.path %} aria-current="page"{% endif %}>Sales</a>
+    <a href="{% url 'team:check_in_events' %}"{% if "/team/check-in/" in request.path %} aria-current="page"{% endif %}>Check-in</a>
+    {% if perms.core.change_siteconfig %}<a href="{% url 'team:settings' %}"{% if "/team/settings/" in request.path %} aria-current="page"{% endif %}>Settings</a>{% endif %}
+    <a href="{% url 'admin:index' %}" hx-boost="false">Admin</a>
+  </nav>
+  {% block team %}{% endblock %}
+</div>
+{% endblock %}

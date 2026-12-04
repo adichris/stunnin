@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 class="page-title">Create your account</h1>
+  <p>Follow artists, keep your tickets in one place and vote faster.</p>
+  <form method="post" hx-boost="false" novalidate>
+    {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    {% include "components/form_fields.html" %}
+    <p class="small">By signing up you agree to the <a href="{% url 'core:terms' %}">terms</a> and <a href="{% url 'core:privacy' %}">privacy notice</a>.</p>
+    <button class="btn btn--block" type="submit">Sign up</button>
+  </form>
+  <p>Already have an account? <a href="{% url 'accounts:login' %}" hx-boost="false">Log in</a></p>
+</section>
+{% endblock %}

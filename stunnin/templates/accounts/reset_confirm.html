@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Enter your code{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 class="page-title">Enter your code</h1>
+  <p>The code works for 10 minutes. <a href="{% url 'accounts:reset_request' %}">Send a new code</a></p>
+  <form method="post" hx-boost="false" novalidate>{% csrf_token %}
+    {% include "components/form_fields.html" %}
+    <button class="btn btn--block" type="submit">Change password</button>
+  </form>
+</section>
+{% endblock %}

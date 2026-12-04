@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Join as an artist{% endblock %}
+{% block content %}
+<section class="poster">
+  <div class="poster__text">
+    <h1 class="poster__title">Join as an artist</h1>
+    <p>Get heard by fans in the community, get booked for STEPs shows, and receive support and vote shares straight to your Mobile Money.</p>
+    <p class="actions"><a class="btn btn--dark btn--lg" href="{% url 'accounts:signup' %}?next=/join/" hx-boost="false">Create an account to apply</a>
+    <a class="btn btn--ghost" href="{% url 'accounts:login' %}?next=/join/" hx-boost="false">I have an account</a></p>
+  </div>
+</section>
+<section class="section prose">
+  <h2>How it works</h2>
+  <ol><li>Apply with your stage name, a photo and your socials.</li><li>The STEPs team reviews your application, usually within a few days.</li><li>Upload songs and videos. Each one is checked before it goes live.</li><li>Fans stream, follow, vote and send support. You request payouts to your MoMo wallet.</li></ol>
+  <p>You keep ownership of your music. Read the <a href="{% url 'core:artist_agreement' %}">artist agreement</a>.</p>
+</section>
+{% endblock %}

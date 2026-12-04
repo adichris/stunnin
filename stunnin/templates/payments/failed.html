@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Payment didn't go through{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 class="page-title">Payment didn't go through</h1>
+  <p>{% if payment.gateway_response %}{{ payment.gateway_response }}. {% endif %}Nothing was charged. Check you have enough in your wallet, then try again.</p>
+  <a class="btn" href="{{ back }}">Try again</a>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dash">
+  <nav class="subnav" aria-label="Studio">
+    <a href="{% url 'studio:overview' %}"{% if request.path == "/studio/" %} aria-current="page"{% endif %}>Overview</a>
+    <a href="{% url 'studio:tracks' %}"{% if "/studio/tracks/" in request.path %} aria-current="page"{% endif %}>Tracks</a>
+    <a href="{% url 'studio:videos' %}"{% if "/studio/videos/" in request.path %} aria-current="page"{% endif %}>Videos</a>
+    <a href="{% url 'studio:earnings' %}"{% if "/studio/earnings/" in request.path %} aria-current="page"{% endif %}>Earnings</a>
+    <a href="{% url 'studio:bookings' %}"{% if "/studio/bookings/" in request.path %} aria-current="page"{% endif %}>Bookings</a>
+    <a href="{% url 'studio:profile' %}"{% if "/studio/profile/" in request.path %} aria-current="page"{% endif %}>Profile</a>
+  </nav>
+  {% block studio %}{% endblock %}
+</div>
+{% endblock %}

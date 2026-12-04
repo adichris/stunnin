@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}Your tickets: {{ event.title }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  {% include "components/steps.html" with step=3 %}
+  {% if order.status == "paid" %}
+  <h1 class="page-title">Your QR tickets</h1>
+  <p><strong>{{ event.title }}</strong><br>{{ event.starts_at|date:"l j F, g:i A" }}<br>{{ event.venue_name }}, {{ event.city }}{% if event.gps_address %} ({{ event.gps_address }}){% endif %}</p>
+  <p class="small">Show each code at the gate. Screenshots work. Keep this link private: anyone with it can use your tickets.</p>
+  <p><a class="btn btn--ghost" href="{% url 'events:order_calendar' order.access_token %}" hx-boost="false" download>Add to calendar</a></p>
+  <ol class="tickets">
+    {% for ticket in tickets %}
+    <li class="ticket{% if ticket.checked_in_at %} ticket--used{% endif %}">
+      <div class="ticket__qr">{{ ticket.qr }}</div>
+      <div class="ticket__info">
+        <strong>{{ ticket.ticket_type.name }}</strong>
+        <span class="ticket__code num">{{ ticket.code }}</span>
+        <span class="small">Ticket {{ forloop.counter }} of {{ tickets|length }}, for {{ order.buyer_name }}</span>
+        {% if ticket.checked_in_at %}<span class="chip chip--muted">Used {{ ticket.checked_in_at|date:"j M, H:i" }}</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% elif order.status == "pending" %}
+  <h1 class="page-title">Waiting for payment</h1>
+  <p>Approve the Mobile Money prompt on your phone. <a href="{% url 'payments:pending' order.reference %}">Check payment status</a></p>
+  {% else %}
+  <h1 class="page-title">This order wasn't paid</h1>
+  <p>Nothing was charged. <a href="{{ event.get_absolute_url }}">Try again</a></p>
+  {% endif %}
+  <p class="small muted">Order {{ order.reference }}</p>
+</section>
+{% endblock %}

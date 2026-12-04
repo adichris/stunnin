@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<article class="prose panel">
+  <h1 class="page-title">{{ title }}</h1>
+  <p class="notice"><strong>Draft: to be reviewed by a lawyer.</strong> This placeholder text is not yet legal advice or a binding agreement.</p>
+  {% block legal %}{% endblock %}
+  {% if site_config.contact_email or site_config.contact_phone %}<p>Questions? {% if site_config.contact_email %}<a href="mailto:{{ site_config.contact_email }}">{{ site_config.contact_email }}</a>{% endif %} {{ site_config.contact_phone }}</p>{% endif %}
+</article>
+{% endblock %}

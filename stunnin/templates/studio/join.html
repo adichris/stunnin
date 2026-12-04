@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Join as an artist{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1 class="page-title">Join as an artist</h1>
+  <p>Tell fans who you are. The STEPs team reviews every application.</p>
+  {% include "studio/_artist_form.html" with submit_label="Send application" %}
+</section>
+{% endblock %}

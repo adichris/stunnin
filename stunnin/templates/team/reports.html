@@ -1,0 +1,25 @@
+{% extends "team/_layout.html" %}
+{% block title %}Reports{% endblock %}
+{% block team %}
+<h1 class="page-title">Content reports</h1>
+{% for r in reports %}
+<article class="review">
+  <div>
+    <h3>{{ r.get_content_kind_display }}: {% if r.target %}<a href="{{ r.target.get_absolute_url }}">{{ r.target }}</a>{% else %}(deleted){% endif %}</h3>
+    <p><strong>{{ r.get_reason_display }}</strong> <span class="small muted">{{ r.created_at|date:"j M Y H:i" }}</span></p>
+    {% if r.details %}<p class="small">{{ r.details }}</p>{% endif %}
+    <p class="small muted">From {% if r.reporter %}{{ r.reporter.name }}{% else %}a guest{% endif %}{% if r.reporter_contact %}, {{ r.reporter_contact }}{% endif %}</p>
+  </div>
+  <form method="post" action="{% url 'team:report_action' r.pk %}" class="actions">{% csrf_token %}
+    <button class="btn btn--danger btn--sm" name="action" value="hide">Hide content</button>
+    <button class="btn btn--ghost btn--sm" name="action" value="dismiss">Dismiss</button>
+  </form>
+</article>
+{% empty %}<p class="empty">No open reports.</p>{% endfor %}
+{% if handled %}
+<section class="section"><h2>Recently handled</h2>
+<table class="table"><thead><tr><th>When</th><th>What</th><th>Reason</th><th>Outcome</th><th>By</th></tr></thead><tbody>
+{% for r in handled %}<tr><td>{{ r.handled_at|date:"j M H:i" }}</td><td>{{ r.get_content_kind_display }} #{{ r.object_id }}</td><td>{{ r.get_reason_display }}</td><td>{{ r.get_status_display }}</td><td>{{ r.handled_by.name }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endif %}
+{% endblock %}

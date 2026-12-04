@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete your account{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 class="page-title">Delete your account</h1>
+  <p>We'll remove your name, phone number and email, and log you out. Your likes and follows go too. Tickets you've bought still work through the SMS link. If you're an artist, your profile and music come down.</p>
+  <form method="post" hx-boost="false" novalidate>{% csrf_token %}
+    {% include "components/form_fields.html" %}
+    <button class="btn btn--danger" type="submit">Delete my account</button>
+    <a class="btn btn--ghost" href="{% url 'accounts:settings' %}">Keep my account</a>
+  </form>
+</section>
+{% endblock %}

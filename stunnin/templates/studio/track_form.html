@@ -1,0 +1,13 @@
+{% extends "studio/_layout.html" %}
+{% block title %}{% if track %}Edit {{ track.title }}{% else %}Upload a song{% endif %}{% endblock %}
+{% block studio %}
+<section class="panel">
+  <h1 class="page-title">{% if track %}Edit &ldquo;{{ track.title }}&rdquo;{% else %}Upload a song{% endif %}</h1>
+  <p class="small">Audio up to {{ site_config.max_audio_upload_mb }} MB. We make a Lite (64 kbps) and HD (128 kbps) version for fans.</p>
+  <form method="post" enctype="multipart/form-data" hx-boost="false" novalidate data-upload-form>{% csrf_token %}
+    {% include "components/form_fields.html" %}
+    <button class="btn btn--lg" type="submit">{% if track %}Save changes{% else %}Upload{% endif %}</button>
+    <p class="small muted" data-upload-note hidden>Uploading. Keep this page open.</p>
+  </form>
+</section>
+{% endblock %}

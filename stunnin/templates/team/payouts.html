@@ -1,0 +1,43 @@
+{% extends "team/_layout.html" %}{% load stunnin %}
+{% block title %}Payouts{% endblock %}
+{% block team %}
+<h1 class="page-title">Payouts</h1>
+{% for p in open_payouts %}
+<article class="review">
+  <div>
+    <h3>{{ p.artist.stage_name }}: <span class="num">{{ p.amount_ghs|ghs }}</span> <span class="chip chip--info">{{ p.get_status_display }}</span></h3>
+    <p class="small">To {{ p.account_name }}, {{ p.network }} {{ p.number|phone }}{% if p.artist.is_minor %} (guardian wallet, artist is under 18){% endif %}. Requested {{ p.requested_at|date:"j M Y H:i" }}. Ref <span class="num">{{ p.reference }}</span>.</p>
+    {% if p.artist.payout_details_changed_at %}<p class="small">Payout details last changed {{ p.artist.payout_details_changed_at|timesince }} ago.</p>{% endif %}
+    {% if p.failure_reason %}<p class="error">{{ p.failure_reason }}</p>{% endif %}
+  </div>
+  {% if p.status == "requested" or p.status == "approved" %}
+  <form method="post" action="{% url 'team:payout_action' p.pk %}" class="actions">{% csrf_token %}
+    <button class="btn btn--sm" name="action" value="approve">Approve and send via Paystack</button>
+  </form>
+  <details class="more"><summary>Reject or mark paid</summary>
+    <form method="post" action="{% url 'team:payout_action' p.pk %}">{% csrf_token %}
+      <div class="field"><label for="reason-{{ p.pk }}">Reason for rejecting</label><input id="reason-{{ p.pk }}" name="reason"></div>
+      <button class="btn btn--ghost btn--sm" name="action" value="reject">Reject</button>
+    </form>
+    <form method="post" action="{% url 'team:payout_action' p.pk %}">{% csrf_token %}
+      <div class="field"><label for="note-{{ p.pk }}">Note (e.g. MoMo transaction ID)</label><input id="note-{{ p.pk }}" name="note"></div>
+      <button class="btn btn--ghost btn--sm" name="action" value="mark_paid">Mark paid manually</button>
+    </form>
+  </details>
+  {% elif p.status == "processing" %}
+  <form method="post" action="{% url 'team:payout_action' p.pk %}">{% csrf_token %}
+    <div class="field"><label for="note-{{ p.pk }}">Note</label><input id="note-{{ p.pk }}" name="note"></div>
+    <button class="btn btn--ghost btn--sm" name="action" value="mark_paid">Mark paid manually</button>
+  </form>
+  {% endif %}
+</article>
+{% empty %}<p class="empty">No payouts waiting.</p>{% endfor %}
+
+<section class="section"><h2>Recent</h2>
+{% if recent %}
+<table class="table"><thead><tr><th>Artist</th><th>Amount</th><th>Status</th><th>Processed</th><th>By</th><th>Note</th></tr></thead><tbody>
+{% for p in recent %}<tr><td>{{ p.artist.stage_name }}</td><td class="num">{{ p.amount_ghs|ghs }}</td><td>{{ p.get_status_display }}</td><td>{{ p.processed_at|date:"j M H:i" }}</td><td>{{ p.approved_by.name|default:"" }}</td><td class="small">{{ p.failure_reason|default:p.note }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="empty">Nothing yet.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "studio/_layout.html" %}{% load stunnin %}
+{% block title %}Your tracks{% endblock %}
+{% block studio %}
+<div class="section__head"><h1 class="page-title">Tracks</h1><a class="btn" href="{% url 'studio:track_upload' %}" hx-boost="false">Upload a song</a></div>
+{% if tracks %}
+<ul class="manage-list">
+  {% for t in tracks %}
+  <li class="manage-row">
+    {% img t.cover_url "" 56 56 "cover" %}
+    <div class="manage-row__text">
+      <strong>{{ t.title }}</strong> {% status_chip t %}
+      <span class="small muted num">{{ t.play_count }} plays{% if t.duration_seconds %}, {{ t.duration_seconds|duration }}{% endif %}</span>
+      {% if t.processing_status == "failed" %}<p class="error">{{ t.processing_error }}</p>{% endif %}
+      {% if t.status == "rejected" and t.review_note %}<p class="small"><strong>Team note:</strong> {{ t.review_note }}</p>{% endif %}
+    </div>
+    <div class="manage-row__actions">
+      {% if t.audio_low or t.audio_original %}<a class="btn btn--ghost btn--sm" href="{{ t.get_absolute_url }}">Preview</a>{% endif %}
+      <a class="btn btn--ghost btn--sm" href="{% url 'studio:track_edit' t.pk %}" hx-boost="false">Edit</a>
+      {% if t.status == "draft" or t.status == "rejected" %}
+        {% if t.processing_status != "failed" %}<form method="post" action="{% url 'studio:track_submit' t.pk %}" class="inline">{% csrf_token %}<button class="btn btn--sm">Submit for review</button></form>{% endif %}
+        <form method="post" action="{% url 'studio:track_delete' t.pk %}" class="inline" data-confirm="Delete this draft? This can't be undone.">{% csrf_token %}<button class="btn btn--ghost btn--sm">Delete</button></form>
+      {% elif t.status == "pending" %}<button class="btn btn--sm" disabled>Submitted for review</button>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="empty">No tracks yet. <a href="{% url 'studio:track_upload' %}" hx-boost="false">Upload your first song.</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Waiting for Mobile Money approval{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  {% if payment.purpose == "ticket" %}{% include "components/steps.html" with step=2 %}{% endif %}
+  <h1 class="page-title">Waiting for Mobile Money approval</h1>
+  <p>Check your phone and enter your MoMo PIN to approve <strong class="num">GHS {{ payment.amount_ghs }}</strong>.</p>
+  {% include "payments/partials/pending_status.html" %}
+</section>
+{% endblock %}

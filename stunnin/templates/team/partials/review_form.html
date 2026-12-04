@@ -1,0 +1,10 @@
+<form class="review__form" method="post" action="{% url 'team:review_decide' kind obj.pk %}"
+      hx-post="{% url 'team:review_decide' kind obj.pk %}" hx-target="#review-{{ kind }}-{{ obj.pk }}" hx-select="#review-{{ kind }}-{{ obj.pk }}" hx-swap="outerHTML">
+  {% csrf_token %}
+  <label class="sr" for="note-{{ kind }}-{{ obj.pk }}">Note for the artist</label>
+  <textarea id="note-{{ kind }}-{{ obj.pk }}" name="note" rows="2" placeholder="Note for the artist (needed for Needs changes)"></textarea>
+  <div class="actions">
+    <button class="btn btn--sm" name="decision" value="approve">Approve</button>
+    <button class="btn btn--ghost btn--sm" name="decision" value="changes">Needs changes</button>
+  </div>
+</form>

@@ -1,0 +1,20 @@
+{% extends "team/_layout.html" %}{% load stunnin %}
+{% block title %}Sales{% endblock %}
+{% block team %}
+<div class="section__head"><h1 class="page-title">Sales</h1><a class="btn btn--ghost" href="{% url 'team:orders_csv' %}" hx-boost="false">Export ticket orders (CSV)</a></div>
+<div class="two-col">
+  <section class="panel"><h2>Today</h2>
+    <table class="summary"><tr><td>Tickets</td><td class="num">{{ today.ticket.total|ghs }}</td></tr><tr><td>Votes</td><td class="num">{{ today.vote.total|ghs }}</td></tr><tr><td>Support</td><td class="num">{{ today.tip.total|ghs }}</td></tr><tr class="summary__total"><th>Total</th><td class="num">{{ today.all|ghs }}</td></tr></table>
+  </section>
+  <section class="panel"><h2>This month</h2>
+    <table class="summary"><tr><td>Tickets</td><td class="num">{{ month.ticket.total|ghs }}</td></tr><tr><td>Votes</td><td class="num">{{ month.vote.total|ghs }}</td></tr><tr><td>Support</td><td class="num">{{ month.tip.total|ghs }}</td></tr><tr class="summary__total"><th>Total</th><td class="num">{{ month.all|ghs }}</td></tr></table>
+  </section>
+</div>
+<section class="panel"><h2>Events</h2>
+{% if events %}
+<table class="table"><thead><tr><th>Event</th><th>Date</th><th class="right">Paid orders</th><th class="right">Tickets</th><th class="right">Admitted</th><th class="right">Revenue</th><th></th></tr></thead><tbody>
+{% for e in events %}<tr><td><a href="{{ e.get_absolute_url }}">{{ e.title }}</a></td><td>{{ e.starts_at|date:"j M Y" }}</td><td class="num right">{{ e.orders_paid }}</td><td class="num right">{{ e.sold }}</td><td class="num right">{{ e.admitted }}</td><td class="num right">{{ e.revenue|default:0|ghs }}</td><td><a href="{% url 'team:orders_csv' %}?event={{ e.slug }}" hx-boost="false">CSV</a></td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="empty">No events yet. Create one in the admin.</p>{% endif %}
+</section>
+{% endblock %}

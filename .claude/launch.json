@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "stunnin",
+      "runtimeExecutable": "C:/Development/Stunnin/.venv/Scripts/python.exe",
+      "runtimeArgs": ["stunnin/manage.py", "runserver", "127.0.0.1:8001", "--noreload"],
+      "port": 8001
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{% load stunnin %}
+<li class="manage-row" id="booking-{{ b.pk }}">
+  <div class="manage-row__text">
+    <strong>{{ b.requester_name }}</strong> <span class="chip chip--{% if b.status == 'new' %}sun{% else %}muted{% endif %}">{{ b.get_status_display }}</span>
+    <span>{{ b.event_type }}, {{ b.event_date|date:"D j M Y" }}, {{ b.location }}</span>
+    <span class="small"><a href="tel:+{{ b.phone }}">{{ b.phone|phone }}</a>{% if b.email %}, <a href="mailto:{{ b.email }}">{{ b.email }}</a>{% endif %}{% if b.budget_ghs %}, budget <span class="num">{{ b.budget_ghs|ghs }}</span>{% endif %}</span>
+    {% if b.message %}<p class="small">{{ b.message }}</p>{% endif %}
+  </div>
+  <form class="manage-row__actions" method="post" action="{% url 'studio:booking_status' b.pk %}"
+        hx-post="{% url 'studio:booking_status' b.pk %}" hx-trigger="change" hx-target="#booking-{{ b.pk }}" hx-select="#booking-{{ b.pk }}" hx-swap="outerHTML">
+    {% csrf_token %}
+    <label class="sr" for="bs-{{ b.pk }}">Status</label>
+    <select id="bs-{{ b.pk }}" name="status">{% for v, l in statuses %}<option value="{{ v }}"{% if v == b.status %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <noscript><button class="btn btn--sm">Save</button></noscript>
+  </form>
+</li>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}Talent hunts{% endblock %}
+{% block content %}
+<h1 class="page-title">Talent hunts</h1>
+{% if hunts %}
+<ul class="hunt-list">
+  {% for hunt in hunts %}
+  <li class="hunt-card">
+    <a href="{{ hunt.get_absolute_url }}">
+      {% img hunt.banner "" 800 400 "hunt-card__img" %}
+      <span class="hunt-card__title">{{ hunt.title }}</span>
+      <span class="chip{% if hunt.is_voting_open %} chip--sun{% else %} chip--muted{% endif %}">{% if hunt.is_voting_open %}Voting open until {{ hunt.closes_at|date:"j M" }}{% else %}{{ hunt.get_status_display }}{% endif %}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="empty">No talent hunts yet. The next one is coming. <a href="{% url 'join' %}">Join as an artist</a> to enter.</p>{% endif %}
+{% endblock %}

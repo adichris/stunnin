@@ -1,0 +1,167 @@
+{% load static stunnin %}<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}Stunnin{% endblock %}{% block title_suffix %} | Stunnin{% endblock %}</title>
+<meta name="description" content="{% block description %}Stream new Ghanaian artists, watch STEPs shows, buy tickets and vote with Mobile Money. Stunnin: harnessing talents.{% endblock %}">
+<meta name="theme-color" content="#0B0B0D">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="Stunnin">
+{% block meta %}
+<meta property="og:title" content="Stunnin">
+<meta property="og:description" content="Listen, watch, show up. New talent from the community to the stage.">
+<meta property="og:image" content="{{ SITE_URL }}{% static 'brand/logo.jpeg' %}">
+{% endblock %}
+<link rel="icon" href="{% static 'brand/favicon.ico' %}" sizes="48x48">
+<link rel="icon" href="{% static 'brand/favicon-32x32.png' %}" sizes="32x32" type="image/png">
+<link rel="icon" href="{% static 'brand/favicon-16x16.png' %}" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="{% static 'brand/apple-touch-icon.png' %}">
+<link rel="manifest" href="{% static 'brand/manifest.webmanifest' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+<script src="{% static 'js/player.js' %}" defer></script>
+<script src="{% static 'js/app.js' %}" defer></script>
+{% block head %}{% endblock %}
+</head>
+<body hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      data-csrf="{{ csrf_token }}" data-auth="{{ user.is_authenticated|yesno:'1,0' }}" data-lite="{{ lite_default|yesno:'1,0' }}"
+      data-lite-url="{% url 'accounts:lite_mode' %}" data-plays-url="{% url 'core:record_play' %}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.5" height="16" rx="1.2" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5.5v13a1 1 0 0 0 1.5.86L16 13.6V18a1 1 0 0 0 2 0V6a1 1 0 0 0-2 0v4.4L6.5 4.64A1 1 0 0 0 5 5.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5.5v13a1 1 0 0 1-1.5.86L8 13.6V18a1 1 0 0 1-2 0V6a1 1 0 0 1 2 0v4.4l9.5-5.76A1 1 0 0 1 19 5.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1v-9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home-fill" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1v-9.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-discover" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" fill="currentColor"/></symbol>
+  <symbol id="i-events" viewBox="0 0 24 24"><path d="M4 7.5h16v3.2a1.8 1.8 0 0 0 0 3.6v3.2H4v-3.2a1.8 1.8 0 0 0 0-3.6V7.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 8v9" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-hunt" viewBox="0 0 24 24"><path d="M12 3 9.5 8.5 3.5 9.2l4.5 4.1L6.8 19.3 12 16.3l5.2 3-1.2-6 4.5-4.1-6-.7L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 4.5l4 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 10 5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" fill="currentColor"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4V9Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.6l2.4 4.8C14.3 16 15.5 17 17.5 17H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.3M14.3 8.3C15 7.5 16 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M13.5 4.5a4.5 4.5 0 1 1 6 6l-8 8.2-3.4.8.8-3.4 8.2-8M5 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 14.5v6l4-3-4-3Z" fill="currentColor"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><path d="M2.5 12c2.2-5 4.3-5 6.5 0s4.3 5 6.5 0 4.3-5 6.5 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-foot" viewBox="0 0 24 32"><ellipse cx="12" cy="20" rx="6.5" ry="9" fill="currentColor"/><circle cx="5" cy="7" r="2.2" fill="currentColor"/><circle cx="9.2" cy="4.2" r="2.4" fill="currentColor"/><circle cx="14" cy="3.6" r="2.6" fill="currentColor"/><circle cx="18.6" cy="6" r="2.3" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" aria-label="Main">
+    <div class="side-panel">
+      <a class="brand" href="{% url 'core:home' %}"><img src="{% static 'brand/android-chrome-192x192.png' %}" alt="" width="36" height="36"><span>Stunnin</span></a>
+      <nav class="nav" data-nav>
+        <a href="{% url 'core:home' %}" data-match="/" data-exact><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+        <a href="{% url 'core:search' %}" data-match="/search/"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</a>
+        <a href="{% url 'core:discover' %}" data-match="/discover/"><svg aria-hidden="true"><use href="#i-discover"/></svg>Discover</a>
+        <a href="{% url 'catalog:video_list' %}" data-match="/videos/"><svg aria-hidden="true"><use href="#i-video"/></svg>Videos</a>
+        <a href="{% url 'events:list' %}" data-match="/events/"><svg aria-hidden="true"><use href="#i-events"/></svg>Events</a>
+        <a href="{% url 'contests:list' %}" data-match="/hunts/"><svg aria-hidden="true"><use href="#i-hunt"/></svg>Talent hunts</a>
+      </nav>
+    </div>
+    <div class="side-panel side-panel--grow">
+      <nav class="nav" data-nav aria-label="Your library">
+        <a href="{% url 'accounts:library' %}" data-match="/library/"><svg aria-hidden="true"><use href="#i-library"/></svg>Your library</a>
+        <a href="{% url 'catalog:artist_list' %}" data-match="/artists/"><svg aria-hidden="true"><use href="#i-mic"/></svg>Artists</a>
+      </nav>
+      <div class="nav nav--secondary">
+        {% if user_artist %}<a href="{% url 'studio:overview' %}" data-match="/studio/"><svg aria-hidden="true"><use href="#i-lyrics"/></svg>Artist studio</a>{% endif %}
+        {% if user.is_staff %}<a href="{% url 'team:review' %}" data-match="/team/"><svg aria-hidden="true"><use href="#i-shield"/></svg>Team dashboard</a>{% elif can_check_in %}<a href="{% url 'team:check_in_events' %}" data-match="/team/check-in/"><svg aria-hidden="true"><use href="#i-shield"/></svg>Check-in</a>{% endif %}
+      </div>
+      {% if not user_artist %}
+      <div class="promo">
+        <p class="promo__title">Make music?</p>
+        <p class="promo__text">Upload your songs, get booked for STEPs shows and get paid to Mobile Money.</p>
+        <a class="btn btn--light btn--sm" href="{% url 'join' %}">Join as an artist</a>
+      </div>
+      {% endif %}
+      <nav class="side-legal" aria-label="Legal">
+        <a href="{% url 'core:terms' %}">Terms</a>
+        <a href="{% url 'core:privacy' %}">Privacy</a>
+        <a href="{% url 'core:artist_agreement' %}">Artist agreement</a>
+        <a href="{% url 'core:hunt_rules' %}">Talent hunt rules</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="main-panel">
+  <div id="page" hx-history-elt style="--tint: {% block tint %}#6b5200{% endblock %}">
+    <div class="page-tint" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="topbar__nav">
+        <button type="button" class="round-btn" data-history="back" aria-label="Go back"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+        <button type="button" class="round-btn" data-history="forward" aria-label="Go forward"><svg aria-hidden="true"><use href="#i-forward"/></svg></button>
+      </div>
+      <a class="brand brand--mobile" href="{% url 'core:home' %}"><img src="{% static 'brand/android-chrome-192x192.png' %}" alt="" width="30" height="30"><span>Stunnin</span></a>
+      <form class="topsearch" action="{% url 'core:search' %}" method="get" role="search">
+        <label class="sr" for="top-q">Search</label>
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="top-q" type="search" name="q" placeholder="What do you want to listen to?" value="{{ q|default:'' }}" autocomplete="off">
+      </form>
+      <div class="account">
+        {% if user.is_authenticated %}
+          {% if not user_artist %}<a class="btn btn--light btn--sm hide-sm" href="{% url 'join' %}">For artists</a>{% endif %}
+          <a class="avatar" href="{% url 'accounts:settings' %}" title="{{ user.name }}"><span aria-hidden="true">{{ user.name|first|upper }}</span><span class="sr">Account settings for {{ user.name }}</span></a>
+        {% else %}
+          <a class="btn btn--text btn--sm hide-sm" href="{% url 'accounts:signup' %}" hx-boost="false">Sign up</a>
+          <a class="btn btn--light btn--sm" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" hx-boost="false">Log in</a>
+        {% endif %}
+      </div>
+    </header>
+    {% if site_config.announcement %}<p class="announce"><svg aria-hidden="true" class="ic"><use href="#i-flow"/></svg>{{ site_config.announcement }}</p>{% endif %}
+    {% if messages %}
+    <div class="messages" role="status">
+      {% for message in messages %}<p class="msg msg--{{ message.tags|default:'info' }}">{{ message }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    {% if PAYMENTS_SIMULATOR_ON %}<p class="devnote">Development mode: payments use the simulator. No real money moves.</p>{% endif %}
+    <main id="main" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <div class="footer__brand">
+        <img src="{% static 'brand/steps-logo.png' %}" alt="STEPs: Stunnin Events and Promotions" width="48" height="48" loading="lazy">
+        <p><strong>Stunnin</strong> {{ site_config.tagline }}<br><span class="muted">A STEPs (Stunnin Events &amp; Promotions) and Stunnin Music platform.</span></p>
+      </div>
+      <nav aria-label="Legal" class="footer__links">
+        <a href="{% url 'core:terms' %}">Terms</a>
+        <a href="{% url 'core:privacy' %}">Privacy</a>
+        <a href="{% url 'core:artist_agreement' %}">Artist agreement</a>
+        <a href="{% url 'core:hunt_rules' %}">Talent hunt rules</a>
+        {% if site_config.contact_email %}<a href="mailto:{{ site_config.contact_email }}">Contact</a>{% endif %}
+      </nav>
+    </footer>
+  </div>
+  </div>
+</div>
+
+{% include "components/player.html" %}
+
+<nav class="bottomnav" aria-label="Main" data-nav>
+  <a href="{% url 'core:home' %}" data-match="/" data-exact><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="{% url 'core:search' %}" data-match="/search/"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></a>
+  <a href="{% url 'events:list' %}" data-match="/events/"><svg aria-hidden="true"><use href="#i-events"/></svg><span>Events</span></a>
+  <a href="{% url 'contests:list' %}" data-match="/hunts/"><svg aria-hidden="true"><use href="#i-hunt"/></svg><span>Hunts</span></a>
+  <a href="{% url 'accounts:library' %}" data-match="/library/"><svg aria-hidden="true"><use href="#i-library"/></svg><span>Library</span></a>
+</nav>
+<div class="sr" aria-live="polite" id="player-live"></div>
+</body>
+</html>

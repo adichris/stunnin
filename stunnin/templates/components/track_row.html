@@ -1,0 +1,16 @@
+{% load stunnin %}
+<li class="track-row" data-track="{{ track.pk }}">
+  <button type="button" class="track-row__play" data-play="{% play_json track %}" data-track="{{ track.pk }}" aria-label="Play {{ track.title }} by {{ track.artist.stage_name }}">
+    <span class="track-row__num num" aria-hidden="true">{{ forloop.counter|default:"" }}</span>
+    <svg class="track-row__icon" aria-hidden="true"><use href="#i-play"/></svg>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  {% img track.cover_url "" 48 48 "cover track-row__cover" %}
+  <div class="track-row__text">
+    <a class="track-row__title" href="{{ track.get_absolute_url }}">{{ track.title }}</a>
+    <span class="track-row__artist">{% if track.is_explicit %}<abbr class="explicit" title="Explicit">E</abbr> {% endif %}<a href="{{ track.artist.get_absolute_url }}">{{ track.artist.stage_name }}</a>{% if track.featuring %}, {{ track.featuring }}{% endif %}</span>
+  </div>
+  {% if track.is_exclusive %}<span class="chip chip--sun hide-sm">Exclusive</span>{% endif %}
+  <span class="track-row__plays num hide-sm" title="Plays">{{ track.play_count }}</span>
+  <span class="track-row__time num">{{ track.duration_seconds|duration }}</span>
+</li>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Discover{% endblock %}
+{% block tint %}#3b2a5c{% endblock %}
+{% block content %}
+<h1 class="page-title">Discover</h1>
+<form class="filters" method="get" action="{% url 'core:discover' %}"
+      hx-get="{% url 'core:discover' %}" hx-trigger="change" hx-target="#discover-results" hx-select="#discover-results" hx-swap="outerHTML" hx-push-url="true">
+  <fieldset class="pills pills--radio">
+    <legend class="sr">Genre</legend>
+    <label class="pill"><input type="radio" name="genre" value=""{% if not genre %} checked{% endif %}><span>All</span></label>
+    {% for g in genres %}<label class="pill"><input type="radio" name="genre" value="{{ g.slug }}"{% if g.slug == genre %} checked{% endif %}><span>{{ g.name }}</span></label>{% endfor %}
+  </fieldset>
+  <div class="field field--inline">
+    <label class="sr" for="f-lang">Language</label>
+    <select id="f-lang" name="language"><option value="">Any language</option>{% for code, label in languages %}<option value="{{ code }}"{% if code == language %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  </div>
+  <noscript><button class="btn btn--sm">Filter</button></noscript>
+</form>
+<div id="discover-results">
+  <section class="section" data-queue>
+    <div class="section__head">
+      <h2>Songs</h2>
+      {% if tracks %}<span class="actions"><button type="button" class="play-fab play-fab--sm" data-play-all aria-label="Play all"><svg aria-hidden="true"><use href="#i-play"/></svg></button><button type="button" class="round-btn round-btn--ghost" data-play-shuffle aria-label="Shuffle play" title="Shuffle play"><svg aria-hidden="true"><use href="#i-shuffle"/></svg></button></span>{% endif %}
+    </div>
+    {% if tracks %}
+    <ol class="track-list">{% for track in tracks %}{% include "components/track_row.html" %}{% endfor %}</ol>
+    {% else %}<p class="empty">No songs match yet. Try another genre or language.</p>{% endif %}
+  </section>
+  <section class="section">
+    <div class="section__head"><h2>Artists</h2></div>
+    {% if artists %}<ul class="grid-artists">{% for artist in artists %}{% include "components/artist_card.html" %}{% endfor %}</ul>
+    {% else %}<p class="empty">No artists match yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

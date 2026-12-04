@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}{{ hunt.title }}{% endblock %}
+{% block meta %}<meta property="og:title" content="{{ hunt.title }}: vote on Stunnin">{% if hunt.banner %}<meta property="og:image" content="{{ SITE_URL }}{{ hunt.banner.url }}">{% endif %}{% endblock %}
+{% block content %}
+<section class="poster">
+  <div class="poster__text">
+    <h1 class="poster__title">{{ hunt.title }}</h1>
+    {% if hunt.sponsor_name %}<p class="poster__sponsor">{% if hunt.sponsor_logo %}<img src="{{ hunt.sponsor_logo.url }}" alt="" width="120" height="40" class="sponsor-logo">{% endif %}Sponsored by {{ hunt.sponsor_name }}</p>{% endif %}
+    {% if hunt.is_voting_open %}<p class="poster__when"><strong>Voting closes {{ hunt.closes_at|date:"l j F, g:i A" }}</strong></p><p><span class="num">GHS {{ hunt.vote_price_ghs }}</span> a vote. {{ hunt.contestant_share_percent|floatformat:0 }}% of every vote goes to the artist.</p>
+    {% else %}<p class="poster__when"><strong>{{ hunt.get_status_display }}</strong></p>{% endif %}
+  </div>
+  <div class="poster__art">{% img hunt.banner hunt.title 800 800 "poster__img" True %}</div>
+</section>
+{% if hunt.description %}<section class="section prose">{{ hunt.description|linebreaks }}</section>{% endif %}
+{% if hunt.prize_description %}<section class="section"><h2>Prizes</h2><div class="prose">{{ hunt.prize_description|linebreaks }}</div></section>{% endif %}
+{% if hunt.tally_visible %}{% include "contests/partials/tally.html" %}{% endif %}
+<section class="section">
+  <h2>Contestants</h2>
+  <ul class="contestants" data-queue>
+    {% for c in contestants %}
+    <li class="contestant">
+      <span class="contestant__no num">{{ c.number }}</span>
+      <a href="{{ c.artist.get_absolute_url }}">{% img c.artist.photo_thumb|default:c.artist.photo c.artist.stage_name 96 96 "round" %}</a>
+      <div class="contestant__text">
+        <a class="contestant__name" href="{{ c.artist.get_absolute_url }}">{{ c.artist.stage_name }}</a>
+        {% if c.entry_track and c.entry_track.is_public %}<button type="button" class="btn btn--ghost btn--sm" data-play="{% play_json c.entry_track %}" data-track="{{ c.entry_track.pk }}"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>{{ c.entry_track.title }}</button>{% endif %}
+        {% if c.entry_video and c.entry_video.is_public %}<a class="small" href="{{ c.entry_video.get_absolute_url }}">Watch entry</a>{% endif %}
+      </div>
+      {% if hunt.is_voting_open %}<a class="btn" href="{% url 'contests:vote' hunt.slug c.number %}">Vote</a>{% endif %}
+    </li>
+    {% empty %}<li class="empty">Contestants will be announced soon.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% if hunt.rules %}<section class="section"><h2>Rules</h2><div class="prose">{{ hunt.rules|linebreaks }}</div><p><a href="{% url 'core:hunt_rules' %}">How voting works</a></p></section>{% endif %}
+{% endblock %}

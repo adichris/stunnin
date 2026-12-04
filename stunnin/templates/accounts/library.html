@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}Your library{% endblock %}
+{% block content %}
+<h1 class="page-title">Your library</h1>
+<section class="section">
+  <h2>Liked songs</h2>
+  {% if liked_tracks %}
+  <div data-queue><button type="button" class="btn" data-play-all>Play all</button>
+  <ol class="track-list">{% for track in liked_tracks %}{% include "components/track_row.html" %}{% endfor %}</ol></div>
+  {% else %}<p class="empty">No liked songs yet. Tap the heart on a song you love. <a href="{% url 'core:discover' %}">Discover music</a></p>{% endif %}
+</section>
+<section class="section">
+  <h2>Artists you follow</h2>
+  {% if follows %}<ul class="shelf">{% for f in follows %}{% with artist=f.artist %}{% include "components/artist_card.html" %}{% endwith %}{% endfor %}</ul>
+  {% else %}<p class="empty">You're not following anyone yet. <a href="{% url 'catalog:artist_list' %}">Find artists</a></p>{% endif %}
+</section>
+<section class="section">
+  <h2>Your tickets</h2>
+  {% if orders %}
+  <ul class="list">{% for order in orders %}
+    <li class="list__row"><a href="{{ order.get_absolute_url }}"><strong>{{ order.event.title }}</strong></a><span>{{ order.event.starts_at|date:"D j M Y" }}</span><span class="num">{{ order.total_ghs|ghs }}</span></li>
+  {% endfor %}</ul>
+  {% else %}<p class="empty">No tickets yet. <a href="{% url 'events:list' %}">See upcoming events</a></p>{% endif %}
+</section>
+<section class="section">
+  <h2>Your votes</h2>
+  {% if votes %}
+  <ul class="list">{% for v in votes %}
+    <li class="list__row"><a href="{{ v.hunt.get_absolute_url }}"><strong>{{ v.contestant.artist.stage_name }}</strong></a><span>{{ v.hunt.title }}</span><span class="num">{{ v.votes }} vote{{ v.votes|pluralize }}</span></li>
+  {% endfor %}</ul>
+  {% else %}<p class="empty">No votes yet. <a href="{% url 'contests:list' %}">See talent hunts</a></p>{% endif %}
+</section>
+{% endblock %}

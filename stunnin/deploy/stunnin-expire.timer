@@ -1,0 +1,11 @@
+# /etc/systemd/system/stunnin-expire.timer
+[Unit]
+Description=Release expired Stunnin ticket reservations every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Unit=stunnin-expire.service
+
+[Install]
+WantedBy=timers.target

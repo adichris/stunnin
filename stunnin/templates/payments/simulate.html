@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Payment simulator{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 class="page-title">Payment simulator</h1>
+  <p class="notice">Development only. This page stands in for Paystack's checkout. It runs the same fulfilment code as a real payment.</p>
+  <table class="summary">
+    <tr><td>Reference</td><td class="num">{{ payment.reference }}</td></tr>
+    <tr><td>For</td><td>{{ payment.get_purpose_display }}</td></tr>
+    <tr class="summary__total"><th>Amount</th><td class="num">GHS {{ payment.amount_ghs }}</td></tr>
+  </table>
+  {% if payment.fulfilled_at or payment.status != "initialized" %}
+    <p>This payment is already {{ payment.get_status_display|lower }}.</p>
+  {% else %}
+  <form method="post" class="actions">{% csrf_token %}
+    <button class="btn btn--lg" name="outcome" value="pay">Pay successfully</button>
+    <button class="btn btn--ghost btn--lg" name="outcome" value="fail">Fail payment</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

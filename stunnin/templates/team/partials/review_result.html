@@ -1,0 +1,10 @@
+<article class="review review--done" id="review-{{ kind }}-{{ obj.pk }}">
+  {% if error %}
+    <p class="msg msg--error" role="alert">{{ error }}</p>
+    {% include "team/partials/review_form.html" %}
+  {% else %}
+    <p><strong>{% if kind == "artist" %}{{ obj.stage_name }}{% else %}{{ obj.title }}{% endif %}</strong>:
+    {% if obj.status == "approved" %}<span class="chip chip--ok">Approved</span>{% else %}<span class="chip chip--warn">Needs changes</span>{% endif %}
+    <span class="small muted">The artist has been sent an SMS.</span></p>
+  {% endif %}
+</article>

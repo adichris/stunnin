@@ -1,0 +1,21 @@
+{% extends "team/_layout.html" %}
+{% block title %}Settings{% endblock %}
+{% block team %}
+<h1 class="page-title">Platform settings</h1>
+<p class="muted">Changes apply within a minute, without a restart.{% if config_obj.updated_by %} Last changed by {{ config_obj.updated_by.name }}, {{ config_obj.updated_at|timesince }} ago.{% endif %}</p>
+<form method="post" novalidate class="settings-form">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  {% for title, fields in form.sections %}
+  <section class="panel">
+    <h2>{{ title }}</h2>
+    {% for field in fields %}{% include "components/field.html" %}{% endfor %}
+  </section>
+  {% endfor %}
+  <button class="btn btn--lg" type="submit">Save settings</button>
+</form>
+<section class="panel">
+  <h2>Server settings</h2>
+  <p class="small">These live in the server's <code>.env</code> file, not here, so a team login can never read or change payment keys. Ask whoever runs the server to change them.</p>
+  <ul class="list">{% for label, ok in environment %}<li class="list__row"><span>{{ label }}</span>{% if ok %}<span class="chip chip--ok">Set</span>{% else %}<span class="chip chip--muted">Not set</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

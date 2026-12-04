@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Thanks for voting{% endblock %}
+{% block content %}
+<section class="poster">
+  <div class="poster__text">
+    {% if order.status == "paid" %}
+    <h1 class="poster__title">{{ order.votes }} vote{{ order.votes|pluralize }} for {{ order.contestant.artist.stage_name }}</h1>
+    <p>Counted. We've sent a confirmation SMS. Share the hunt so more fans vote.</p>
+    {% else %}
+    <h1 class="poster__title">Waiting for your payment</h1>
+    <p>Your votes count once the Mobile Money payment is confirmed.</p>
+    {% endif %}
+    <p class="actions"><a class="btn btn--dark" href="{{ hunt.get_absolute_url }}">See the tally</a>
+    <a class="btn btn--ghost" href="https://wa.me/?text={{ 'Vote for '|urlencode }}{{ order.contestant.artist.stage_name|urlencode }}%20{{ SITE_URL|urlencode }}{{ hunt.get_absolute_url|urlencode }}" target="_blank" rel="noopener">Share on WhatsApp</a></p>
+  </div>
+</section>
+{% endblock %}

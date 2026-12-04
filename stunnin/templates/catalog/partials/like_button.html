@@ -1,0 +1,7 @@
+<form id="like-{{ track.pk }}" class="inline" method="post" action="{% url 'catalog:like' track.slug %}"
+      hx-post="{% url 'catalog:like' track.slug %}" hx-target="this" hx-select="#like-{{ track.pk }}" hx-swap="outerHTML">
+  {% csrf_token %}
+  <button type="submit" class="heart-btn{% if liked %} is-on{% endif %}" aria-pressed="{{ liked|yesno:'true,false' }}" aria-label="{% if liked %}Remove from liked songs{% else %}Save to liked songs{% endif %}" title="{{ track.like_count }} like{{ track.like_count|pluralize }}">
+    <svg aria-hidden="true"><use href="#i-heart{% if liked %}-fill{% endif %}"/></svg>
+  </button>
+</form>

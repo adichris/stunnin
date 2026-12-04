@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Check-in: {{ event.title }}{% endblock %}
+{% block content %}
+<section class="checkin" data-checkin data-scan-url="{% url 'team:check_in_scan' event.slug %}">
+  <h1 class="page-title">{{ event.title }}</h1>
+  <div id="checkin-counts" class="checkin__counts"><span><strong class="num">{{ admitted }}</strong> admitted</span><span><strong class="num">{{ sold }}</strong> sold</span></div>
+  <div id="checkin-result" class="checkin__result" aria-live="assertive"><p class="muted">Scan a ticket QR code or type the code.</p></div>
+  <div class="checkin__scanner">
+    <div id="qr-reader"></div>
+    <button type="button" class="btn btn--lg btn--block" data-scan-start>Start camera</button>
+    <button type="button" class="btn btn--ghost btn--block" data-scan-stop hidden>Stop camera</button>
+  </div>
+  <form class="checkin__manual" method="post" action="{% url 'team:check_in_scan' event.slug %}"
+        hx-post="{% url 'team:check_in_scan' event.slug %}" hx-target="#checkin-result" hx-select="#checkin-result" hx-swap="outerHTML"
+        hx-on::after-request="if(event.detail.successful) this.reset()">
+    {% csrf_token %}
+    <label for="manual-code">Ticket code</label>
+    <div class="inline-input"><input id="manual-code" name="code" placeholder="STN-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" type="submit">Check</button></div>
+  </form>
+</section>
+<script src="{% static 'vendor/html5-qrcode.min.js' %}" defer></script>
+<script src="{% static 'js/checkin.js' %}" defer></script>
+{% endblock %}

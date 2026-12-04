@@ -1,0 +1,11 @@
+# /etc/systemd/system/stunnin-expire.service  (started every 5 minutes by stunnin-expire.timer)
+[Unit]
+Description=Stunnin: release expired ticket reservations
+
+[Service]
+Type=oneshot
+User=stunnin
+WorkingDirectory=/srv/stunnin/app
+EnvironmentFile=/srv/stunnin/app/.env
+Environment=DJANGO_SETTINGS_MODULE=config.settings.prod
+ExecStart=/srv/stunnin/venv/bin/python manage.py expire_pending_orders

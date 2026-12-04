@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}Vote for {{ contestant.artist.stage_name }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <div class="vote-head">
+    {% img contestant.artist.photo_thumb|default:contestant.artist.photo contestant.artist.stage_name 96 96 "round" %}
+    <div><h1 class="page-title">Vote for {{ contestant.artist.stage_name }}</h1><p class="muted">{{ hunt.title }}, contestant <span class="num">#{{ contestant.number }}</span></p></div>
+  </div>
+  {% if not hunt.is_voting_open %}
+    <p class="notice">Voting for this talent hunt is closed.</p>
+  {% else %}
+  {% if error %}<p class="msg msg--error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" novalidate data-vote-form data-price="{{ hunt.vote_price_ghs }}">{% csrf_token %}
+    {% include "components/form_fields.html" %}
+    <p class="vote-total">Total: <strong class="num" data-vote-total>GHS {{ hunt.vote_price_ghs }}</strong> <span class="small muted">(GHS {{ hunt.vote_price_ghs }} a vote)</span></p>
+    <button class="btn btn--lg btn--block" type="submit">Pay with Mobile Money</button>
+  </form>
+  <p class="small">Your votes count as soon as the payment is confirmed. <a href="{% url 'core:hunt_rules' %}">How voting works</a></p>
+  {% endif %}
+</section>
+{% endblock %}

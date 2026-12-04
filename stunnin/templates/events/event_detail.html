@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block description %}{{ event.title }}, {{ event.starts_at|date:"j F Y" }} at {{ event.venue_name }}, {{ event.city }}. Buy tickets with Mobile Money.{% endblock %}
+{% block meta %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ event.title }}">
+<meta property="og:description" content="{{ event.starts_at|date:'D j M, g:i A' }} at {{ event.venue_name }}, {{ event.city }}">
+{% if event.poster %}<meta property="og:image" content="{{ SITE_URL }}{{ event.poster.url }}">{% endif %}
+{% endblock %}
+{% block content %}
+<section class="poster">
+  <div class="poster__text">
+    <h1 class="poster__title">{{ event.title }}</h1>
+    <p class="poster__when"><strong>{{ event.starts_at|date:"l j F Y" }}<br>{{ event.starts_at|date:"g:i A" }} to {{ event.ends_at|date:"g:i A" }}</strong></p>
+    <p><strong>{{ event.venue_name }}</strong><br>{% if event.venue_address %}{{ event.venue_address }}, {% endif %}{{ event.city }}{% if event.gps_address %}<br>GPS: <span class="num">{{ event.gps_address }}</span>{% endif %}</p>
+    {% if event.status == "cancelled" %}<p class="notice">This event has been cancelled.</p>{% endif %}
+  </div>
+  <div class="poster__art">{% img event.poster event.title 800 1000 "poster__img" True %}</div>
+</section>
+
+{% if event.is_on_sale and ticket_types %}
+<section class="section panel" id="tickets">
+  {% include "components/steps.html" with step=1 %}
+  <h2>Tickets</h2>
+  <form method="get" action="{% url 'events:checkout' event.slug %}" class="ticket-form">
+    {% for tt in ticket_types %}
+    <div class="ticket-type">
+      <div>
+        <strong>{{ tt.name }}</strong> <span class="num">{{ tt.price_ghs|ghs }}</span>
+        {% if tt.description %}<p class="small muted">{{ tt.description }}</p>{% endif %}
+        {% if not tt.selling %}<p class="small">Not on sale right now.</p>{% elif tt.left == 0 %}<p class="small"><strong>Sold out</strong></p>{% elif tt.left < 20 %}<p class="small">Only {{ tt.left }} left</p>{% endif %}
+      </div>
+      {% if tt.selling and tt.left %}
+      <label class="sr" for="q-{{ tt.pk }}">Number of {{ tt.name }} tickets</label>
+      <select id="q-{{ tt.pk }}" name="q_{{ tt.pk }}" class="qty">
+        {% for n in tt.qty_range %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+      </select>
+      {% endif %}
+    </div>
+    {% endfor %}
+    <button class="btn btn--lg btn--block" type="submit">Buy tickets</button>
+  </form>
+</section>
+{% endif %}
+
+{% if event.description %}<section class="section prose">{{ event.description|linebreaks }}</section>{% endif %}
+{% if lineup %}<section class="section"><h2>Lineup</h2><ul class="shelf">{% for artist in lineup %}{% include "components/artist_card.html" %}{% endfor %}</ul></section>{% endif %}
+{% if videos %}<section class="section"><h2>From the show</h2><ul class="shelf shelf--wide">{% for video in videos %}{% include "components/video_card.html" %}{% endfor %}</ul></section>{% endif %}
+{% endblock %}

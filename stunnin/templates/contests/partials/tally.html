@@ -1,0 +1,14 @@
+<section id="tally" class="section tally"
+  {% if hunt.live_polling %}hx-get="{% url 'contests:tally' hunt.slug %}" hx-trigger="every 15s" hx-target="this" hx-select="#tally" hx-swap="outerHTML"{% endif %}>
+  <h2>{% if hunt.status == "results" %}Final results{% else %}Live tally{% endif %}</h2>
+  <ol class="tally__list">
+    {% for c in ranked %}
+    <li class="tally__row">
+      <span class="tally__name"><span class="num">{{ forloop.counter }}.</span> {{ c.artist.stage_name }} <span class="muted small num">#{{ c.number }}</span></span>
+      <span class="tally__bar" aria-hidden="true"><span style="width: {{ c.share }}%"></span></span>
+      <span class="tally__votes num">{{ c.vote_total }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if hunt.live_polling %}<p class="small muted">Updates every 15 seconds. Votes count once payment is confirmed.</p>{% endif %}
+</section>

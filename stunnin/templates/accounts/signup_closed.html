@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 class="page-title">Sign-ups are paused</h1>
+  <p>You can still buy tickets, vote and send support without an account. Check back soon.</p>
+  <a class="btn" href="{% url 'events:list' %}">See events</a>
+</section>
+{% endblock %}

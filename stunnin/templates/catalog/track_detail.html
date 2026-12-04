@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}{{ track.title }} by {{ track.artist.stage_name }}{% endblock %}
+{% block description %}Listen to {{ track.title }} by {{ track.artist.stage_name }} on Stunnin.{% endblock %}
+{% block meta %}
+<meta property="og:type" content="music.song">
+<meta property="og:title" content="{{ track.title }} by {{ track.artist.stage_name }}">
+<meta property="og:description" content="Listen on Stunnin{% if track.is_exclusive %}, first and only on Stunnin until {{ track.exclusive_until|date:'j M' }}{% endif %}.">
+{% if track.cover_image %}<meta property="og:image" content="{{ SITE_URL }}{{ track.cover_image.url }}">{% elif track.artist.photo %}<meta property="og:image" content="{{ SITE_URL }}{{ track.artist.photo.url }}">{% endif %}
+<meta property="og:url" content="{{ SITE_URL }}{{ track.get_absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+{% block content %}
+<div data-queue>
+<section class="hero">
+  <div class="hero__art">{% if track.cover_image %}{% img track.cover_image track.title 500 500 "cover" True True %}{% else %}{% img track.cover_url track.title 500 500 "cover" True True %}{% endif %}</div>
+  <div class="hero__text">
+    <p class="eyebrow">Song{% if track.is_exclusive %} · <span class="sun">Stunnin exclusive until {{ track.exclusive_until|date:"j M" }}</span>{% endif %}</p>
+    <h1 class="hero__title">{{ track.title }}</h1>
+    <p class="hero__meta">
+      {% img track.artist.photo_thumb|default:track.artist.photo "" 28 28 "round hero__avatar" %}
+      <a href="{{ track.artist.get_absolute_url }}"><strong>{{ track.artist.stage_name }}</strong></a>{% if track.featuring %} feat. {{ track.featuring }}{% endif %}
+      {% if track.release_date %}<span class="dot">{{ track.release_date|date:"Y" }}</span>{% endif %}
+      {% if track.duration_seconds %}<span class="dot num">{{ track.duration_seconds|duration }}</span>{% endif %}
+      <span class="dot num">{{ track.play_count }} play{{ track.play_count|pluralize }}</span>
+    </p>
+  </div>
+</section>
+
+<div class="action-bar">
+  <button type="button" class="play-fab" data-play="{% play_json track %}" data-track="{{ track.pk }}" aria-label="Play {{ track.title }}"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+  {% if track.is_public %}{% include "catalog/partials/like_button.html" %}{% endif %}
+  <a class="round-btn round-btn--ghost" href="https://wa.me/?text={{ track.title|urlencode }}%20by%20{{ track.artist.stage_name|urlencode }}%20{{ SITE_URL|urlencode }}{{ track.get_absolute_url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp"><svg aria-hidden="true"><use href="#i-share"/></svg></a>
+  <span class="action-bar__chips">
+    {% if track.genre %}<a class="chip" href="{% url 'core:discover' %}?genre={{ track.genre.slug }}">{{ track.genre }}</a>{% endif %}
+    {% if track.is_explicit %}<span class="chip chip--muted">Explicit</span>{% endif %}
+  </span>
+</div>
+{% if not track.is_public %}<p class="notice">Preview: only you and the Stunnin team can hear this until it's approved.</p>{% endif %}
+
+<div class="track-layout">
+  {% if track.lyrics %}
+  <section class="lyrics-card">
+    <div class="lyrics-card__head"><h2>Lyrics</h2><button type="button" class="btn btn--light btn--sm" data-play="{% play_json track %}" data-track="{{ track.pk }}" data-open-lyrics>Sing along</button></div>
+    <div class="lyrics-card__body">{% for line in track.lyrics.splitlines %}{% if line.strip %}<p>{{ line }}</p>{% else %}<p class="gap" aria-hidden="true"></p>{% endif %}{% endfor %}</div>
+  </section>
+  {% endif %}
+  <aside class="artist-mini">
+    <a href="{{ track.artist.get_absolute_url }}" class="artist-mini__link">
+      {% img track.artist.photo_thumb|default:track.artist.photo "" 96 96 "round" %}
+      <span><span class="eyebrow">Artist</span><strong>{{ track.artist.stage_name }}</strong></span>
+    </a>
+    <div class="actions"><a class="btn btn--outline btn--sm" href="{% url 'payments:support' track.artist.slug %}">Send support</a><a class="btn btn--text btn--sm" href="{% url 'catalog:book' track.artist.slug %}">Book</a></div>
+  </aside>
+</div>
+</div>
+
+{% if more %}<section class="section" data-queue><div class="section__head"><h2>More from {{ track.artist.stage_name }}</h2><a href="{{ track.artist.get_absolute_url }}">Show all</a></div><ol class="track-list">{% for track in more %}{% include "components/track_row.html" %}{% endfor %}</ol></section>{% endif %}
+<p class="small"><a class="muted" href="{% report_url 'track' track.pk %}">Report this song</a></p>
+{% endblock %}

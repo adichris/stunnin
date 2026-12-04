@@ -1,0 +1,5 @@
+<ol class="steps" aria-label="Checkout progress">
+  <li class="steps__item{% if step >= 1 %} is-done{% endif %}{% if step == 1 %} is-current{% endif %}"{% if step == 1 %} aria-current="step"{% endif %}><svg aria-hidden="true" class="foot"><use href="#i-foot"/></svg><span>Choose tickets</span></li>
+  <li class="steps__item steps__item--right{% if step >= 2 %} is-done{% endif %}{% if step == 2 %} is-current{% endif %}"{% if step == 2 %} aria-current="step"{% endif %}><svg aria-hidden="true" class="foot"><use href="#i-foot"/></svg><span>Pay with Mobile Money</span></li>
+  <li class="steps__item{% if step >= 3 %} is-done{% endif %}{% if step == 3 %} is-current{% endif %}"{% if step == 3 %} aria-current="step"{% endif %}><svg aria-hidden="true" class="foot"><use href="#i-foot"/></svg><span>Get your QR tickets</span></li>
+</ol>

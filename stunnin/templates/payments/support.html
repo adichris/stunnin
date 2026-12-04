@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}Send support to {{ artist.stage_name }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <div class="vote-head">
+    {% img artist.photo_thumb|default:artist.photo artist.stage_name 96 96 "round" %}
+    <div><h1 class="page-title">Send support to {{ artist.stage_name }}</h1>
+    <p class="muted">{{ site_config.tip_artist_share_percent|floatformat:0 }}% goes straight to {{ artist.stage_name }}'s wallet.</p></div>
+  </div>
+  <form method="post" novalidate>{% csrf_token %}
+    <div class="presets" role="group" aria-label="Quick amounts">
+      {% for p in presets %}<button type="button" class="btn btn--ghost btn--sm" data-preset="{{ p }}">GHS {{ p|floatformat:0 }}</button>{% endfor %}
+    </div>
+    {% include "components/form_fields.html" %}
+    <button class="btn btn--lg btn--block" type="submit">Pay with Mobile Money</button>
+  </form>
+</section>
+{% endblock %}

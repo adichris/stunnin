@@ -1,0 +1,58 @@
+{% extends "team/_layout.html" %}{% load stunnin %}
+{% block title %}Review queue{% endblock %}
+{% block team %}
+<h1 class="page-title">Review queue</h1>
+<p class="muted">{{ open_reports }} open report{{ open_reports|pluralize }}, {{ open_payouts }} payout request{{ open_payouts|pluralize }}.</p>
+
+<section class="section"><h2>Artists ({{ artists|length }})</h2>
+{% for a in artists %}
+<article class="review" id="review-artist-{{ a.pk }}">
+  <div class="review__body">
+    {% img a.photo_thumb|default:a.photo a.stage_name 96 96 "round" %}
+    <div>
+      <h3>{{ a.stage_name }}</h3>
+      <p class="small">{{ a.hometown }}{% if a.region %}, {{ a.region }}{% endif %}. {% for g in a.genres.all %}{{ g.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. Languages: {{ a.language_labels|join:", "|default:"not given" }}.</p>
+      {% if a.bio %}<p class="small">{{ a.bio|truncatewords:60 }}</p>{% endif %}
+      <p class="small">Phone {{ a.user.phone|phone }}. Rights confirmed {{ a.rights_confirmed_at|date:"j M Y H:i"|default:"no" }}.</p>
+      {% if a.is_minor %}<p class="small notice">Under 18. Guardian: {{ a.guardian_name }}, {{ a.guardian_phone|phone }}. Consent {{ a.guardian_consent_at|date:"j M Y"|default:"missing" }}.</p>{% endif %}
+      {% if a.socials %}<p class="small">{% for label, url in a.socials %}<a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a> {% endfor %}</p>{% endif %}
+    </div>
+  </div>
+  {% include "team/partials/review_form.html" with kind="artist" obj=a %}
+</article>
+{% empty %}<p class="empty">No artists waiting.</p>{% endfor %}
+</section>
+
+<section class="section"><h2>Tracks ({{ tracks|length }})</h2>
+{% for t in tracks %}
+<article class="review" id="review-track-{{ t.pk }}">
+  <div class="review__body">
+    {% img t.cover_url "" 72 72 "cover" %}
+    <div>
+      <h3>{{ t.title }}</h3>
+      <p class="small">{{ t.artist.stage_name }}{% if t.featuring %} feat. {{ t.featuring }}{% endif %}. {{ t.genre|default:"No genre" }}, {{ t.get_language_display|default:"no language" }}.{% if t.is_explicit %} Explicit.{% endif %} {% status_chip t %}</p>
+      {% if t.processing_status == "ready" or t.audio_original %}<button type="button" class="btn btn--ghost btn--sm" data-play="{% play_json t %}" data-track="{{ t.pk }}"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Preview</button>{% endif %}
+      {% if t.processing_status != "ready" %}<p class="small">Processing: {{ t.get_processing_status_display }}. {{ t.processing_error }}</p>{% endif %}
+    </div>
+  </div>
+  {% include "team/partials/review_form.html" with kind="track" obj=t %}
+</article>
+{% empty %}<p class="empty">No tracks waiting.</p>{% endfor %}
+</section>
+
+<section class="section"><h2>Videos ({{ videos|length }})</h2>
+{% for v in videos %}
+<article class="review" id="review-video-{{ v.pk }}">
+  <div class="review__body review__body--video">
+    {% if v.youtube_id %}<a href="https://www.youtube.com/watch?v={{ v.youtube_id }}" target="_blank" rel="noopener">{% img v.thumbnail_url "" 240 135 "thumb" %}</a>
+    {% elif v.preview_src %}<video controls preload="none" width="240" height="135" {% if v.thumbnail %}poster="{{ v.thumbnail.url }}"{% endif %}><source src="{{ v.preview_src }}" type="video/mp4"></video>{% endif %}
+    <div>
+      <h3>{{ v.title }}</h3>
+      <p class="small">{{ v.get_kind_display }}{% if v.artist %}, {{ v.artist.stage_name }}{% endif %}. {% status_chip v %}</p>
+    </div>
+  </div>
+  {% include "team/partials/review_form.html" with kind="video" obj=v %}
+</article>
+{% empty %}<p class="empty">No videos waiting.</p>{% endfor %}
+</section>
+{% endblock %}

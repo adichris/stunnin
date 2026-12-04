@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}{{ artist.stage_name }}{% endblock %}
+{% block description %}{% if artist.bio %}{{ artist.bio|truncatewords:30 }}{% else %}Listen to {{ artist.stage_name }} on Stunnin.{% endif %}{% endblock %}
+{% block meta %}
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ artist.stage_name }} on Stunnin">
+<meta property="og:description" content="{{ artist.bio|truncatewords:30 }}">
+{% if artist.photo %}<meta property="og:image" content="{{ SITE_URL }}{{ artist.photo.url }}">{% endif %}
+<meta property="og:url" content="{{ SITE_URL }}{{ artist.get_absolute_url }}">
+{% endblock %}
+{% block content %}
+<section class="artist-hero{% if artist.cover_image %} has-cover{% endif %}">
+  {% if artist.cover_image %}<div class="artist-hero__cover">{% img artist.cover_image "" 1600 500 "" True True %}</div>{% endif %}
+  <div class="artist-hero__body">
+    {% if artist.cover_image %}{% img artist.photo artist.stage_name 200 200 "round artist-hero__photo" True %}{% else %}{% img artist.photo artist.stage_name 200 200 "round artist-hero__photo" True True %}{% endif %}
+    <div>
+      <p class="eyebrow">{% if artist.is_verified %}<span class="verified" aria-hidden="true">&#10003;</span> Verified artist{% else %}Artist{% endif %}</p>
+      <h1 class="hero__title">{{ artist.stage_name }}</h1>
+      <p class="hero__meta">{% if artist.hometown %}<span>{{ artist.hometown }}{% if artist.region %}, {{ artist.region }}{% endif %}</span>{% endif %}<span class="dot num">{{ follower_count }} follower{{ follower_count|pluralize }}</span></p>
+    </div>
+  </div>
+</section>
+{% if artist.status != "approved" %}<p class="notice">Only you and the Stunnin team can see this page until it's approved.</p>{% endif %}
+
+<div data-queue>
+<div class="action-bar">
+  {% if tracks %}<button type="button" class="play-fab" data-play-all aria-label="Play {{ artist.stage_name }}"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+  <button type="button" class="round-btn round-btn--ghost" data-play-shuffle aria-label="Shuffle play" title="Shuffle play"><svg aria-hidden="true"><use href="#i-shuffle"/></svg></button>{% endif %}
+  {% include "catalog/partials/follow_button.html" %}
+  <a class="btn btn--light" href="{% url 'payments:support' artist.slug %}">Send support</a>
+  <a class="btn btn--text" href="{% url 'catalog:book' artist.slug %}">Book this artist</a>
+</div>
+
+<section class="section">
+  <div class="section__head"><h2>Popular</h2></div>
+  {% if tracks %}
+  <ol class="track-list">{% for track in tracks %}{% include "components/track_row.html" %}{% endfor %}</ol>
+  {% else %}<p class="empty">No songs yet. Follow {{ artist.stage_name }} to hear the first one.</p>{% endif %}
+</section>
+</div>
+
+{% if videos %}
+<section class="section"><div class="section__head"><h2>Videos</h2></div><ul class="shelf shelf--wide">{% for video in videos %}{% include "components/video_card.html" %}{% endfor %}</ul></section>
+{% endif %}
+
+{% if events %}
+<section class="section"><div class="section__head"><h2>On tour</h2></div><ul class="shelf shelf--events">{% for event in events %}{% include "components/event_card.html" %}{% endfor %}</ul></section>
+{% endif %}
+
+<section class="section">
+  <div class="section__head"><h2>About</h2></div>
+  <div class="about-card">
+    {% img artist.photo "" 600 400 "about-card__img" %}
+    <div class="about-card__body">
+      <p class="about-card__stat"><strong class="num">{{ follower_count }}</strong> follower{{ follower_count|pluralize }}</p>
+      {% if artist.bio %}<div class="prose">{{ artist.bio|linebreaks }}</div>{% endif %}
+      {% if artist.genres.all or artist.language_labels %}
+      <p>{% for g in artist.genres.all %}<a class="chip" href="{% url 'core:discover' %}?genre={{ g.slug }}">{{ g.name }}</a> {% endfor %}{% for l in artist.language_labels %}<span class="chip chip--muted">{{ l }}</span> {% endfor %}</p>
+      {% endif %}
+      {% if artist.socials %}<p class="socials">{% for label, url in artist.socials %}<a href="{{ url }}" rel="noopener" target="_blank">{{ label }}</a> {% endfor %}</p>{% endif %}
+    </div>
+  </div>
+  <p class="small"><a class="muted" href="{% report_url 'artist' artist.pk %}">Report this artist</a></p>
+</section>
+{% endblock %}

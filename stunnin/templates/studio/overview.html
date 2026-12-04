@@ -1,0 +1,31 @@
+{% extends "studio/_layout.html" %}{% load stunnin humanize %}
+{% block title %}Studio{% endblock %}
+{% block studio %}
+<h1 class="page-title">Hi, {{ artist.stage_name }}</h1>
+<ul class="stats">
+  <li class="stat"><span class="stat__n num">{{ chart.total|intcomma }}</span><span>plays in 30 days</span></li>
+  <li class="stat"><span class="stat__n num">{{ followers|intcomma }}</span><span>followers</span></li>
+  <li class="stat"><span class="stat__n num">{{ likes|intcomma }}</span><span>likes</span></li>
+  <li class="stat stat--sun"><span class="stat__n num">{{ balance|ghs }}</span><span>balance</span></li>
+</ul>
+{% if new_bookings %}<p class="msg msg--info">You have {{ new_bookings }} new booking request{{ new_bookings|pluralize }}. <a href="{% url 'studio:bookings' %}">See bookings</a></p>{% endif %}
+<section class="panel">
+  <h2>Plays per day, last 30 days</h2>
+  <div class="chart" role="img" aria-label="Bar chart of daily plays. {{ chart.total }} plays in total, the busiest day had {{ chart.peak }}.">
+    {% for bar in chart.bars %}<span class="chart__bar" style="height: {{ bar.pct }}%" title="{{ bar.day|date:'j M' }}: {{ bar.count }}"></span>{% endfor %}
+  </div>
+  <div class="chart__axis small muted"><span>{{ chart.bars.0.day|date:"j M" }}</span><span>Today</span></div>
+</section>
+<div class="two-col">
+  <section class="panel">
+    <h2>Top songs</h2>
+    {% if top_tracks %}<ol class="list">{% for t in top_tracks %}<li class="list__row"><a href="{{ t.get_absolute_url }}">{{ t.title }}</a><span class="num">{{ t.play_count|intcomma }} plays</span></li>{% endfor %}</ol>
+    {% else %}<p class="empty">No songs live yet. <a href="{% url 'studio:track_upload' %}">Upload your first song.</a></p>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>Recent support</h2>
+    {% if recent_tips %}<ul class="list">{% for tip in recent_tips %}<li class="list__row"><span>{{ tip.public_name }}{% if tip.message %}: &ldquo;{{ tip.message }}&rdquo;{% endif %}</span><span class="num">{{ tip.amount_ghs|ghs }}</span></li>{% endfor %}</ul>
+    {% else %}<p class="empty">No support yet. Share your artist page so fans can back you.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

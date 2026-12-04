@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Application under review{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  {% if artist.status == "pending" %}
+    <h1 class="page-title">Application under review</h1>
+    <p>Thanks, {{ artist.stage_name }}. The STEPs team is reviewing your profile. We'll text you as soon as it's approved, usually within a few days.</p>
+    <a class="btn btn--ghost" href="{% url 'studio:profile' %}">Edit your application</a>
+  {% elif artist.status == "rejected" %}
+    <h1 class="page-title">Your application needs changes</h1>
+    {% if artist.review_note %}<p class="notice">{{ artist.review_note }}</p>{% endif %}
+    <a class="btn" href="{% url 'studio:profile' %}">Update your application</a>
+  {% else %}
+    <h1 class="page-title">Your studio is paused</h1>
+    <p>Your artist profile has been suspended. Contact the Stunnin team to find out more.</p>
+  {% endif %}
+</section>
+{% endblock %}

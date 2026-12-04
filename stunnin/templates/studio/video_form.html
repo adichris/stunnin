@@ -1,0 +1,13 @@
+{% extends "studio/_layout.html" %}
+{% block title %}{% if video %}Edit video{% else %}Add a video{% endif %}{% endblock %}
+{% block studio %}
+<section class="panel">
+  <h1 class="page-title">{% if video %}Edit &ldquo;{{ video.title }}&rdquo;{% else %}Add a video{% endif %}</h1>
+  <p class="small">Music videos work best as YouTube links: you keep the views and fans save data. Upload short clips and exclusives (MP4, up to {{ site_config.max_video_upload_mb }} MB).</p>
+  <form method="post" enctype="multipart/form-data" hx-boost="false" novalidate data-upload-form data-video-form>{% csrf_token %}
+    {% include "components/form_fields.html" %}
+    <button class="btn btn--lg" type="submit">Save video</button>
+    <p class="small muted" data-upload-note hidden>Uploading. Keep this page open.</p>
+  </form>
+</section>
+{% endblock %}

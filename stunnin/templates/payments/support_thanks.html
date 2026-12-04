@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Thank you{% endblock %}
+{% block content %}
+<section class="poster">
+  <div class="poster__text">
+    {% if tip.status == "paid" %}
+    <h1 class="poster__title">You backed {{ tip.artist.stage_name }}</h1>
+    <p>GHS {{ tip.amount_ghs }} sent. {{ tip.artist.stage_name }} gets a text right now.</p>
+    {% else %}
+    <h1 class="poster__title">Waiting for your payment</h1>
+    <p>Approve the Mobile Money prompt on your phone.</p>
+    {% endif %}
+    <a class="btn btn--dark" href="{{ tip.artist.get_absolute_url }}">Back to {{ tip.artist.stage_name }}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+# /etc/systemd/system/stunnin-media.service  (started every minute by stunnin-media.timer)
+[Unit]
+Description=Stunnin: transcode uploaded audio and video
+
+[Service]
+Type=oneshot
+User=stunnin
+WorkingDirectory=/srv/stunnin/app
+EnvironmentFile=/srv/stunnin/app/.env
+Environment=DJANGO_SETTINGS_MODULE=config.settings.prod
+ExecStart=/srv/stunnin/venv/bin/python manage.py process_media --limit 5
+Nice=10
+TimeoutStartSec=1h

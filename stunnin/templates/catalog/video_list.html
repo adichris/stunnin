@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Videos{% endblock %}
+{% block content %}
+<h1 class="page-title">Videos</h1>
+<nav class="tabs" aria-label="Video types">
+  <a href="{% url 'catalog:video_list' %}"{% if not kind %} aria-current="page"{% endif %}>All</a>
+  {% for value, label in kinds %}<a href="?kind={{ value }}"{% if kind == value %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+{% if videos %}<ul class="grid-videos">{% for video in videos %}{% include "components/video_card.html" %}{% endfor %}</ul>
+{% else %}<p class="empty">No videos here yet. Recaps go up after every STEPs show.</p>{% endif %}
+{% endblock %}

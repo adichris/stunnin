@@ -1,0 +1,86 @@
+<section id="player" class="player" aria-label="Music player" data-state="idle" hidden>
+  <div class="player__now">
+    <button type="button" class="player__disc" data-player-open aria-label="Open Now Playing">
+      <span class="disc"><img class="disc__label" data-player-cover alt="" width="64" height="64"></span>
+    </button>
+    <div class="player__meta">
+      <a class="player__title" data-player-title href="#">Nothing playing</a>
+      <a class="player__artist" data-player-artist href="#"></a>
+    </div>
+  </div>
+
+  <div class="player__center">
+    <div class="player__controls">
+      <button type="button" class="icon-btn icon-btn--toggle hide-mobile" data-player-shuffle aria-label="Shuffle" aria-pressed="false"><svg><use href="#i-shuffle"/></svg></button>
+      <button type="button" class="icon-btn" data-player-prev aria-label="Previous track"><svg><use href="#i-prev"/></svg></button>
+      <button type="button" class="icon-btn icon-btn--main" data-player-toggle aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button type="button" class="icon-btn" data-player-next aria-label="Next track"><svg><use href="#i-next"/></svg></button>
+      <button type="button" class="icon-btn icon-btn--toggle hide-mobile" data-player-repeat aria-label="Repeat" aria-pressed="false"><svg><use href="#i-repeat"/></svg></button>
+    </div>
+    <div class="player__seek">
+      <span class="player__time" data-player-current>0:00</span>
+      <span class="range"><span class="range__fill" data-player-progress></span><input type="range" min="0" max="1000" value="0" step="1" data-player-seek aria-label="Seek"></span>
+      <span class="player__time" data-player-total>0:00</span>
+    </div>
+  </div>
+
+  <div class="player__extras">
+    <button type="button" class="icon-btn icon-btn--sm" data-player-panel="lyrics" aria-label="Lyrics"><svg><use href="#i-mic"/></svg></button>
+    <button type="button" class="icon-btn icon-btn--sm" data-player-panel="queue" aria-label="Queue"><svg><use href="#i-queue"/></svg></button>
+    <label class="lite" title="Lite mode uses about half the data">
+      <input type="checkbox" data-player-lite checked>
+      <span class="lite__track" aria-hidden="true"></span>
+      <span>Lite</span>
+    </label>
+    <label class="player__volume">
+      <svg aria-hidden="true"><use href="#i-volume"/></svg>
+      <span class="sr">Volume</span>
+      <span class="range range--vol"><span class="range__fill" data-player-volume-fill></span><input type="range" min="0" max="100" value="100" data-player-volume aria-label="Volume"></span>
+    </label>
+    <button type="button" class="icon-btn icon-btn--sm" data-player-open aria-label="Open Now Playing"><svg><use href="#i-expand"/></svg></button>
+  </div>
+</section>
+
+<div class="np" id="now-playing" role="dialog" aria-modal="true" aria-label="Now playing" hidden>
+  <div class="np__bg" data-np-bg aria-hidden="true"></div>
+  <header class="np__head">
+    <button type="button" class="round-btn" data-player-close aria-label="Close Now Playing"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+    <div class="np__tabs" role="tablist">
+      <button type="button" role="tab" data-np-tab="art" aria-selected="true">Now playing</button>
+      <button type="button" role="tab" data-np-tab="lyrics" aria-selected="false">Lyrics</button>
+      <button type="button" role="tab" data-np-tab="queue" aria-selected="false">Up next</button>
+    </div>
+    <span class="np__spacer"></span>
+  </header>
+  <div class="np__body">
+    <div class="np__art" data-np-pane="art">
+      <div class="np__disc"><span class="disc disc--big"><img class="disc__label" data-np-cover alt="" width="320" height="320"></span></div>
+    </div>
+    <div class="np__lyrics" data-np-pane="lyrics" hidden>
+      <div class="lyrics-view" data-np-lyrics><p class="lyrics-view__empty">No lyrics for this song yet.</p></div>
+    </div>
+    <div class="np__queue" data-np-pane="queue" hidden>
+      <h2 class="np__queue-title">Up next</h2>
+      <ol class="queue" data-np-queue></ol>
+    </div>
+  </div>
+  <footer class="np__foot">
+    <div class="np__meta">
+      <div>
+        <a class="np__title" data-np-title href="#"></a>
+        <a class="np__artist" data-np-artist href="#"></a>
+      </div>
+    </div>
+    <div class="player__seek player__seek--np">
+      <span class="range"><span class="range__fill" data-np-progress></span><input type="range" min="0" max="1000" value="0" step="1" data-np-seek aria-label="Seek"></span>
+      <span class="np__times"><span class="player__time" data-np-current>0:00</span><span class="player__time" data-np-total>0:00</span></span>
+    </div>
+    <div class="np__controls">
+      <button type="button" class="icon-btn icon-btn--toggle" data-player-shuffle aria-label="Shuffle" aria-pressed="false"><svg><use href="#i-shuffle"/></svg></button>
+      <button type="button" class="icon-btn icon-btn--lg" data-player-prev aria-label="Previous track"><svg><use href="#i-prev"/></svg></button>
+      <button type="button" class="icon-btn icon-btn--main icon-btn--xl" data-player-toggle aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button type="button" class="icon-btn icon-btn--lg" data-player-next aria-label="Next track"><svg><use href="#i-next"/></svg></button>
+      <button type="button" class="icon-btn icon-btn--toggle" data-player-repeat aria-label="Repeat" aria-pressed="false"><svg><use href="#i-repeat"/></svg></button>
+    </div>
+  </footer>
+</div>

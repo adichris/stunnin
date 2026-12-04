@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Check-in{% endblock %}
+{% block content %}
+<h1 class="page-title">Check-in</h1>
+<p>Choose the event you're working at.</p>
+{% if events %}<ul class="event-list">{% for event in events %}
+<li class="event-card"><a class="event-card__link" href="{% url 'team:check_in' event.slug %}"><span class="event-card__date"><span class="event-card__day num">{{ event.starts_at|date:"j" }}</span><span>{{ event.starts_at|date:"M" }}</span></span><span class="event-card__text"><span class="event-card__title">{{ event.title }}</span><span class="event-card__sub">{{ event.venue_name }}</span></span></a></li>
+{% endfor %}</ul>
+{% else %}<p class="empty">No events today or coming up.</p>{% endif %}
+{% endblock %}

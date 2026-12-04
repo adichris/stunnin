@@ -1,0 +1,128 @@
+{% extends "base.html" %}{% load static stunnin %}
+{% block title %}Stunnin: listen, watch, show up{% endblock %}{% block title_suffix %}{% endblock %}
+{% block tint %}#5c4300{% endblock %}
+{% block content %}
+{% now "G" as hour %}
+<div class="home-head">
+  <h1 class="greeting">{% if hour|add:0 < 5 %}Late night vibes{% elif hour|add:0 < 12 %}Good morning{% elif hour|add:0 < 17 %}Good afternoon{% else %}Good evening{% endif %}{% if user.is_authenticated %}, {{ user.name }}{% endif %}</h1>
+  <nav class="pills" aria-label="Jump to">
+    <a class="pill is-active" href="#fresh">Music</a>
+    {% if events %}<a class="pill" href="#events">Events</a>{% endif %}
+    {% if videos %}<a class="pill" href="#videos">Videos</a>{% endif %}
+    <a class="pill" href="{% url 'contests:list' %}">Talent hunts</a>
+  </nav>
+</div>
+
+{% if playlists or artists %}
+<ul class="quick">
+  {% for playlist in playlists|slice:":4" %}
+  <li><a class="quick__tile" href="{{ playlist.get_absolute_url }}">{% img playlist.cover_url "" 80 80 "cover" %}<span>{{ playlist.title }}</span></a></li>
+  {% endfor %}
+  {% for artist in artists|slice:":4" %}
+  <li><a class="quick__tile" href="{{ artist.get_absolute_url }}">{% img artist.photo_thumb|default:artist.photo "" 80 80 "cover" %}<span>{{ artist.stage_name }}</span></a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if hero_hunt %}
+<section class="spotlight">
+  <div class="spotlight__bg" aria-hidden="true">{% img hero_hunt.banner "" 800 800 "" %}</div>
+  <div class="spotlight__art">{% img hero_hunt.banner hero_hunt.title 400 400 "" True %}</div>
+  <div class="spotlight__text">
+    <p class="eyebrow">Talent hunt · Voting open</p>
+    <h2 class="spotlight__title">{{ hero_hunt.title }}</h2>
+    <p class="spotlight__sub">{% if hero_hunt.sponsor_name %}Sponsored by {{ hero_hunt.sponsor_name }} · {% endif %}Closes {{ hero_hunt.closes_at|date:"D j M, g:i A" }} · GHS {{ hero_hunt.vote_price_ghs }} a vote with Mobile Money</p>
+    <div class="actions"><a class="btn btn--lg" href="{{ hero_hunt.get_absolute_url }}">Vote now</a><a class="btn btn--outline" href="{% url 'contests:list' %}">All hunts</a></div>
+  </div>
+</section>
+{% elif hero_event %}
+<section class="spotlight">
+  <div class="spotlight__bg" aria-hidden="true">{% img hero_event.poster "" 800 1000 "" %}</div>
+  <div class="spotlight__art">{% img hero_event.poster hero_event.title 400 500 "" True %}</div>
+  <div class="spotlight__text">
+    <p class="eyebrow">Live show</p>
+    <h2 class="spotlight__title">{{ hero_event.title }}</h2>
+    <p class="spotlight__sub">{{ hero_event.starts_at|date:"l j F, g:i A" }} · {{ hero_event.venue_name }}, {{ hero_event.city }}</p>
+    <div class="actions"><a class="btn btn--lg" href="{{ hero_event.get_absolute_url }}">Get tickets</a></div>
+  </div>
+</section>
+{% endif %}
+
+{% if fresh_tracks %}
+<section class="section" id="fresh" data-queue>
+  <div class="flow">
+    <div class="flow__waves" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="flow__text">
+      <p class="eyebrow">Stunnin Flow</p>
+      <h2 class="flow__title">Your endless mix of new Ghanaian sound</h2>
+      <p class="flow__sub">Fresh drops, shuffled. Hit play and let it run.</p>
+    </div>
+    <button type="button" class="play-fab play-fab--xl" data-play-shuffle aria-label="Play Stunnin Flow"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+  </div>
+  <div class="section__head"><h2>Fresh drops</h2><a href="{% url 'core:discover' %}">Show all</a></div>
+  <ul class="shelf">{% for track in fresh_tracks %}{% include "components/track_card.html" %}{% endfor %}</ul>
+</section>
+{% else %}
+<section class="section"><div class="section__head"><h2>Fresh drops</h2></div><p class="empty">No songs yet. The first drops land soon.</p></section>
+{% endif %}
+
+{% if top_tracks %}
+<section class="section" data-queue>
+  <div class="section__head">
+    <h2>Top on Stunnin</h2>
+    <button type="button" class="btn btn--text btn--sm" data-play-all><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play the chart</button>
+  </div>
+  <ol class="chart-list">{% for track in top_tracks %}{% include "components/track_row.html" %}{% endfor %}</ol>
+</section>
+{% endif %}
+
+{% if genres %}
+<section class="section">
+  <div class="section__head"><h2>Browse by genre</h2><a href="{% url 'core:discover' %}">Discover</a></div>
+  <ul class="genres">
+    {% for g in genres %}<li><a class="genre" href="{% url 'core:discover' %}?genre={{ g.slug }}"><span>{{ g.name }}</span></a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if playlists %}
+<section class="section">
+  <div class="section__head"><h2>Made by the STEPs team</h2></div>
+  <ul class="shelf">
+    {% for playlist in playlists %}
+    <li class="card"><a class="card__link" href="{{ playlist.get_absolute_url }}"><span class="card__media">{% img playlist.cover_url playlist.title 300 300 "cover" %}</span><span class="card__title">{{ playlist.title }}</span><span class="card__sub">{{ playlist.description|default:"Playlist"|truncatechars:60 }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if artists %}
+<section class="section">
+  <div class="section__head"><h2>Artists to watch</h2><a href="{% url 'catalog:artist_list' %}">Show all</a></div>
+  <ul class="shelf">{% for artist in artists %}{% include "components/artist_card.html" %}{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section class="section" id="events">
+  <div class="section__head"><h2>Live near you</h2><a href="{% url 'events:list' %}">All events</a></div>
+  {% if events %}<ul class="shelf shelf--events">{% for event in events %}{% include "components/event_card.html" %}{% endfor %}</ul>
+  {% else %}<p class="empty">No shows announced yet. Follow your favourite artists to hear first.</p>{% endif %}
+</section>
+
+{% if videos %}
+<section class="section" id="videos">
+  <div class="section__head"><h2>Latest videos</h2><a href="{% url 'catalog:video_list' %}">Show all</a></div>
+  <ul class="shelf shelf--wide">{% for video in videos %}{% include "components/video_card.html" %}{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if not user_artist %}
+<section class="cta">
+  <div>
+    <h2 class="cta__title">New talent, from the community to the stage</h2>
+    <p>Upload your music, get booked for STEPs shows and get paid straight to your Mobile Money.</p>
+  </div>
+  <a class="btn btn--dark btn--lg" href="{% url 'join' %}">Join as an artist</a>
+</section>
+{% endif %}
+{% endblock %}

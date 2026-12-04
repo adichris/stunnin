@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Too many tries{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 class="page-title">Too many tries</h1>
+  <p>You've tried that a lot in a short time. Wait a few minutes, then try again.</p>
+  <a class="btn" href="{% url 'core:home' %}">Go home</a>
+</section>
+{% endblock %}

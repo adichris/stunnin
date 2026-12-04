@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load stunnin %}
+{% block title %}{% if q %}Search: {{ q }}{% else %}Search{% endif %}{% endblock %}
+{% block tint %}#1f3a4a{% endblock %}
+{% block content %}
+<h1 class="page-title">Search</h1>
+<form method="get" action="{% url 'core:search' %}" class="searchbox" role="search">
+  <label for="q" class="sr">Search artists, songs, videos and events</label>
+  <svg aria-hidden="true"><use href="#i-search"/></svg>
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="Artists, songs, events or towns"
+         hx-get="{% url 'core:search' %}" hx-trigger="input changed delay:300ms, search" hx-target="#search-results" hx-select="#search-results" hx-swap="outerHTML" hx-push-url="true">
+</form>
+<div id="search-results" aria-live="polite">
+  {% if not q and genres %}
+  <section class="section">
+    <div class="section__head"><h2>Browse all</h2></div>
+    <ul class="genres genres--big">
+      <li><a class="genre" href="{% url 'events:list' %}"><span>Live events</span></a></li>
+      <li><a class="genre" href="{% url 'contests:list' %}"><span>Talent hunts</span></a></li>
+      <li><a class="genre" href="{% url 'catalog:video_list' %}"><span>Videos</span></a></li>
+      {% for g in genres %}<li><a class="genre" href="{% url 'core:discover' %}?genre={{ g.slug }}"><span>{{ g.name }}</span></a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if q and not has_results %}<p class="empty">Nothing found for &ldquo;{{ q }}&rdquo;. Check the spelling or try an artist's name.</p>{% endif %}
+  {% if results.tracks or results.artists %}
+  <div class="top-result">
+    {% if results.artists %}{% with artist=results.artists.0 %}
+    <section>
+      <h2>Top result</h2>
+      <a class="top-result__card" href="{{ artist.get_absolute_url }}">
+        {% img artist.photo_thumb|default:artist.photo artist.stage_name 120 120 "round" %}
+        <span class="top-result__name">{{ artist.stage_name }}</span>
+        <span class="chip">Artist</span>
+      </a>
+    </section>
+    {% endwith %}{% endif %}
+    {% if results.tracks %}<section data-queue><h2>Songs</h2><ol class="track-list track-list--compact">{% for track in results.tracks|slice:":4" %}{% include "components/track_row.html" %}{% endfor %}</ol></section>{% endif %}
+  </div>
+  {% endif %}
+  {% if results.tracks|length > 4 %}<section class="section" data-queue><div class="section__head"><h2>More songs</h2></div><ol class="track-list">{% for track in results.tracks|slice:"4:" %}{% include "components/track_row.html" %}{% endfor %}</ol></section>{% endif %}
+  {% if results.artists %}<section class="section"><div class="section__head"><h2>Artists</h2></div><ul class="grid-artists">{% for artist in results.artists %}{% include "components/artist_card.html" %}{% endfor %}</ul></section>{% endif %}
+  {% if results.videos %}<section class="section"><div class="section__head"><h2>Videos</h2></div><ul class="grid-videos">{% for video in results.videos %}{% include "components/video_card.html" %}{% endfor %}</ul></section>{% endif %}
+  {% if results.events %}<section class="section"><div class="section__head"><h2>Events</h2></div><ul class="grid-events">{% for event in results.events %}{% include "components/event_card.html" %}{% endfor %}</ul></section>{% endif %}
+</div>
+{% endblock %}

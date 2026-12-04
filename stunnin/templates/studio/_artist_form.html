@@ -1,0 +1,39 @@
+<form method="post" enctype="multipart/form-data" hx-boost="false" novalidate class="artist-form" data-minor-form>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  <fieldset class="group"><legend>About you</legend>
+    {% include "components/field.html" with field=form.stage_name %}
+    {% include "components/field.html" with field=form.bio %}
+    {% include "components/field.html" with field=form.hometown %}
+    {% include "components/field.html" with field=form.region %}
+    {% include "components/field.html" with field=form.phone %}
+  </fieldset>
+  <fieldset class="group"><legend>Your sound</legend>
+    {% include "components/field.html" with field=form.genres %}
+    {% include "components/field.html" with field=form.language_codes %}
+  </fieldset>
+  <fieldset class="group"><legend>Photos</legend>
+    {% include "components/field.html" with field=form.photo %}
+    {% include "components/field.html" with field=form.cover_image %}
+  </fieldset>
+  <fieldset class="group"><legend>Socials (optional)</legend>
+    {% include "components/field.html" with field=form.instagram %}
+    {% include "components/field.html" with field=form.tiktok %}
+    {% include "components/field.html" with field=form.youtube %}
+    {% include "components/field.html" with field=form.x %}
+  </fieldset>
+  <fieldset class="group"><legend>Age</legend>
+    {% include "components/field.html" with field=form.is_minor %}
+    <div data-minor-fields>
+      <p class="small">Under-18 artists need a parent or guardian's agreement. Payouts go to their Mobile Money wallet, and your phone number is never shown publicly.</p>
+      {% include "components/field.html" with field=form.guardian_name %}
+      {% include "components/field.html" with field=form.guardian_phone_input %}
+      {% include "components/field.html" with field=form.guardian_consent %}
+    </div>
+  </fieldset>
+  <fieldset class="group"><legend>Rights</legend>
+    {% include "components/field.html" with field=form.rights %}
+    <p class="small">Read the <a href="{% url 'core:artist_agreement' %}" target="_blank">artist agreement</a>. You keep ownership of your music.</p>
+  </fieldset>
+  <button class="btn btn--lg" type="submit">{{ submit_label }}</button>
+</form>
